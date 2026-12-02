@@ -84,9 +84,20 @@ public class PaymentController {
         }
     }
 
+    /**
+     * Admin/ops: manually trigger a refund. The underlying service re-derives the
+     * amount from the ledger and runs as privileged (isAdmin=true), so this HTTP
+     * surface MUST stay admin-only. SecurityConfig already gates the route to
+     * ROLE_ADMIN; this in-handler check is defense in depth (matches the rest of
+     * this controller) so the endpoint is never wide open if the filter chain is
+     * ever misconfigured.
+     */
     @PostMapping("/{bookingRef}/refund")
     public ResponseEntity<Payment> refund(@PathVariable String bookingRef,
                                           @RequestParam(required = false) String trigger) {
+        if (!currentUserIsAdmin()) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
         return ResponseEntity.ok(paymentService.refund(bookingRef, trigger));
     }
 
