@@ -33,9 +33,10 @@ public class RateLimitingFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         
         // Rate limit sensitive endpoints
-        if (path.startsWith("/api/auth/login") || 
-            path.startsWith("/api/auth/send-login-otp") || 
-            path.startsWith("/api/auth/forgot-password") || 
+        if (path.startsWith("/api/auth/login") ||
+            path.startsWith("/api/auth/send-login-otp") ||
+            path.startsWith("/api/auth/verify-login-otp") ||
+            path.startsWith("/api/auth/forgot-password") ||
             path.startsWith("/api/auth/reset-password")) {
 
             String clientIp = getClientIp(request);
