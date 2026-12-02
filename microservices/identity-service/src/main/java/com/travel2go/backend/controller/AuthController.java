@@ -19,9 +19,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Optional;
-import java.util.Random;
 import java.util.List;
 
 @RestController
@@ -36,9 +36,20 @@ public class AuthController {
     private final VerificationCodeRepository verificationCodeRepository;
     private final NotificationClient notificationClient;
 
+    /**
+     * Cryptographically strong source for one-time codes. java.util.Random is
+     * predictable (linear congruential, time-seeded) and must never mint OTPs or
+     * password-reset codes - a predicted code is an account takeover.
+     */
+    private static final SecureRandom OTP_RANDOM = new SecureRandom();
+
+    /** @return a uniformly random 6-digit code, 000000-999999, from a CSPRNG. */
+    private static String generateOtp() {
+        return String.format("%06d", OTP_RANDOM.nextInt(1_000_000));
+    }
+
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody AuthRequest request) {
-        System.out.println("Processing login request for user: " + request.getUsername());
         try {
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
@@ -103,8 +114,8 @@ public class AuthController {
         }
 
         // Generate 6-digit code
-        String code = String.format("%06d", new Random().nextInt(999999));
-        
+        String code = generateOtp();
+
         // Save or update code
         verificationCodeRepository.deleteByEmail(cleanEmail).block(); // Delete old codes
         VerificationCode verificationCode = VerificationCode.builder()
@@ -161,8 +172,8 @@ public class AuthController {
         }
         
         String cleanPhone = request.getPhone().replaceAll("[^0-9+]", "");
-        String code = String.format("%06d", new Random().nextInt(999999));
-        
+        String code = generateOtp();
+
         verificationCodeRepository.deleteByPhone(cleanPhone).block();
         VerificationCode verificationCode = VerificationCode.builder()
                 .phone(cleanPhone)
