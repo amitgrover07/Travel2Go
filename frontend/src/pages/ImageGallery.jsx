@@ -161,7 +161,7 @@ const ImageGallery = () => {
                 <ArrowLeft size={20} />
               </button>
               <h1 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                <ImageIcon className="text-blue-600" /> Media Gallery
+                <ImageIcon className="text-peacock" /> Media Gallery
               </h1>
             </div>
             
@@ -171,7 +171,7 @@ const ImageGallery = () => {
                 <input
                   type="text"
                   placeholder="Filter by name or metadata..."
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 transition-all outline-none text-sm bg-gray-50 hover:bg-white"
+                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-marigold transition-all outline-none text-sm bg-gray-50 hover:bg-white"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -181,7 +181,7 @@ const ImageGallery = () => {
             <div className="flex items-center space-x-3">
                <button 
                  onClick={() => setShowUploadModal(true)}
-                 className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all"
+                 className="flex items-center gap-2 bg-ink hover:bg-ink-soft text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-all"
                >
                  <Plus size={18} /> Upload Image
                </button>
@@ -207,7 +207,7 @@ const ImageGallery = () => {
              <h3 className="text-lg font-semibold text-gray-900">No images found</h3>
              <button 
                 onClick={() => setShowUploadModal(true)}
-                className="mt-4 text-blue-600 font-bold hover:underline"
+                className="mt-4 text-peacock font-bold hover:underline"
              >
                Upload your first image
              </button>
@@ -239,7 +239,7 @@ const ImageGallery = () => {
                   {img.metadata && Object.keys(img.metadata).length > 0 && (
                     <div className="flex flex-wrap gap-1">
                       {Object.entries(img.metadata).map(([key, value]) => (
-                        <span key={key} className="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[9px] font-bold border border-blue-100">
+                        <span key={key} className="px-2 py-0.5 bg-peacock/10 text-peacock rounded text-[9px] font-bold border border-line">
                           {key}: {value}
                         </span>
                       ))}
@@ -268,7 +268,7 @@ const ImageGallery = () => {
                 {/* File Select */}
                 <div className="space-y-4">
                   <label className="block text-sm font-bold text-gray-700">Image Selection</label>
-                  <div className="relative aspect-video rounded-2xl border-2 border-dashed border-gray-300 hover:border-blue-400 transition-colors flex flex-col items-center justify-center bg-gray-50 overflow-hidden">
+                  <div className="relative aspect-video rounded-2xl border-2 border-dashed border-gray-300 hover:border-peacock/30 transition-colors flex flex-col items-center justify-center bg-gray-50 overflow-hidden">
                     {newImage.preview ? (
                       <img src={newImage.preview} alt="Preview" className="w-full h-full object-cover" />
                     ) : (
@@ -285,7 +285,7 @@ const ImageGallery = () => {
                     />
                   </div>
                   {newImage.file && (
-                    <p className="text-xs text-blue-600 font-medium truncate">{newImage.file.name}</p>
+                    <p className="text-xs text-peacock font-medium truncate">{newImage.file.name}</p>
                   )}
                 </div>
 
@@ -296,7 +296,7 @@ const ImageGallery = () => {
                     <button 
                       type="button" 
                       onClick={handleAddMetadata}
-                      className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+                      className="text-xs font-bold text-peacock hover:text-peacock flex items-center gap-1"
                     >
                       <Plus size={14} /> Add Tag
                     </button>
@@ -309,14 +309,14 @@ const ImageGallery = () => {
                           placeholder="Key" 
                           value={m.key} 
                           onChange={(e) => handleMetadataChange(i, 'key', e.target.value)}
-                          className="w-1/3 p-2 text-xs border rounded-lg outline-none focus:ring-1 focus:ring-blue-500"
+                          className="w-1/3 p-2 text-xs border rounded-lg outline-none focus:ring-1 focus:ring-marigold"
                         />
                         <input 
                           type="text" 
                           placeholder="Value" 
                           value={m.value} 
                           onChange={(e) => handleMetadataChange(i, 'value', e.target.value)}
-                          className="flex-1 p-2 text-xs border rounded-lg outline-none focus:ring-1 focus:ring-blue-500"
+                          className="flex-1 p-2 text-xs border rounded-lg outline-none focus:ring-1 focus:ring-marigold"
                         />
                         <button 
                           type="button" 
@@ -342,7 +342,7 @@ const ImageGallery = () => {
                 <button 
                   type="submit" 
                   disabled={uploading}
-                  className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-blue-200 disabled:opacity-50 transition-all"
+                  className="flex items-center gap-2 bg-ink hover:bg-ink-soft text-white px-8 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-blue-200 disabled:opacity-50 transition-all"
                 >
                   {uploading ? (
                     <>

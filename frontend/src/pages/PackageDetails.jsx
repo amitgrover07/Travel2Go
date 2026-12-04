@@ -5,7 +5,7 @@ import {
   Calendar, ArrowLeft, X, Loader2, Mail, User, Phone, MapPinIcon, Send,
   Hotel, Car, Compass, Activity, Plane, Ship, Train, Camera, Coffee, 
   Utensils, Tent, Ticket, Shield, HelpCircle, Settings,
-  Trash2, Plus, Users, Info, UserPlus,
+  Trash2, Plus, Users, Info, UserPlus, AlertCircle,
   Bus, Luggage, Palmtree, Mountain, Sunset, Globe, Map, 
   Wifi, Wine, Briefcase, Sparkles, Heart, Sun, Umbrella, 
   Key, Bike, Tag, Footprints
@@ -658,7 +658,7 @@ const PackageDetails = () => {
   if (!pkg) {
     return <div className="min-h-screen flex items-center justify-center flex-col">
       <h2 className="text-2xl font-bold mb-4">Package Not Found</h2>
-      <Link to="/" className="text-blue-600 hover:underline flex items-center">
+      <Link to="/" className="text-peacock hover:underline flex items-center">
         <ArrowLeft className="w-4 h-4 mr-1" /> Back to Home
       </Link>
     </div>;
@@ -721,13 +721,13 @@ const PackageDetails = () => {
           <div className="p-4 sm:p-8 w-full overflow-hidden">
             <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-8 gap-6 w-full">
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-3 text-sm text-blue-600 font-medium mb-3">
+                <div className="flex items-center gap-3 text-sm text-peacock font-medium mb-3">
                   <span className="flex items-center">
                     <MapPin className="h-4 w-4 mr-1" />
                     {pkg.destination}
                   </span>
                   {pkg.packageCode && (
-                    <span className="bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-md text-xs border border-blue-100">
+                    <span className="bg-peacock/10 text-peacock px-2.5 py-0.5 rounded-md text-xs border border-line">
                       {pkg.packageCode}
                     </span>
                   )}
@@ -743,7 +743,7 @@ const PackageDetails = () => {
                 {/* Guest List & Custom Price Calculator */}
                 <div className="mt-8 bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
                   <h3 className="text-lg font-bold text-gray-900 mb-2 flex items-center gap-2 font-display">
-                    <Users className="h-5 w-5 text-blue-600 animate-pulse" />
+                    <Users className="h-5 w-5 text-peacock" />
                     Configure Travelers & Get Live Custom Quote
                   </h3>
                   <p className="text-xs text-gray-400 font-semibold mb-6">
@@ -753,13 +753,13 @@ const PackageDetails = () => {
                   {/* Guest rows */}
                   <div className="space-y-3.5 mb-6">
                     {guests.map((g, idx) => (
-                      <div key={idx} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-gray-50/50 p-3 rounded-xl border border-gray-100 hover:border-blue-200 transition-all animate-in fade-in duration-150">
+                      <div key={idx} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-gray-50/50 p-3 rounded-xl border border-gray-100 hover:border-peacock/40 transition-all animate-in fade-in duration-150">
                         <div className="flex-1 min-w-0">
                           <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Traveler Name</label>
                           <input 
                             type="text" 
                             placeholder={`Traveler ${idx + 1}`}
-                            className="w-full px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                            className="w-full px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-marigold focus:border-line0 transition-all"
                             value={g.name}
                             onChange={(e) => {
                               const updated = [...guests];
@@ -774,7 +774,7 @@ const PackageDetails = () => {
                             type="number" 
                             min="0"
                             placeholder="Age"
-                            className="w-full px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-bold text-center focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                            className="w-full px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-bold text-center focus:ring-2 focus:ring-marigold focus:border-line0 transition-all"
                             value={g.age}
                             onChange={(e) => {
                               const updated = [...guests];
@@ -827,7 +827,7 @@ const PackageDetails = () => {
                     <button 
                       type="button"
                       onClick={() => setGuests([...guests, { name: '', age: 30, bedRequired: false }])}
-                      className="bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold py-2 px-4 rounded-xl text-xs border border-blue-100 flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
+                      className="bg-peacock/10 hover:bg-peacock/10 text-peacock font-bold py-2 px-4 rounded-xl text-xs border border-line flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
                     >
                       <Plus size={14} /> Add Guest
                     </button>
@@ -856,16 +856,16 @@ const PackageDetails = () => {
                       {/* Room Allocation */}
                       <div className="space-y-4">
                         <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
-                          <Hotel className="h-4 w-4 text-blue-600" />
+                          <Hotel className="h-4 w-4 text-peacock" />
                           Hotel Room Allocation
                         </h4>
                         
                         {/* List allocated rooms */}
                         <div className="space-y-2">
                           {allocatedRooms.map((r, i) => (
-                            <div key={i} className="flex justify-between items-center p-3 bg-blue-50/20 border border-blue-50 rounded-xl shadow-sm">
+                            <div key={i} className="flex justify-between items-center p-3 bg-peacock/5 border border-line rounded-xl shadow-sm">
                               <div>
-                                <span className="text-[10px] font-black text-blue-700 bg-blue-50 px-2 py-0.5 rounded mr-2 uppercase">
+                                <span className="text-[10px] font-black text-peacock bg-peacock/10 px-2 py-0.5 rounded mr-2 uppercase">
                                   Room {i + 1}
                                 </span>
                                 <span className="text-xs font-bold text-gray-800">{r.tag}</span>
@@ -894,7 +894,7 @@ const PackageDetails = () => {
                                 checked={overrideTriple}
                                 onChange={(e) => setOverrideTriple(e.target.checked)}
                               />
-                              <div className="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                              <div className="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-ink"></div>
                             </label>
                           </div>
                         )}
@@ -903,7 +903,7 @@ const PackageDetails = () => {
                       {/* Transport Allocation */}
                       <div className="space-y-4">
                         <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
-                          <Car className="h-4 w-4 text-blue-600" />
+                          <Car className="h-4 w-4 text-peacock" />
                           Transport Allocation ({totalPax} Pax)
                         </h4>
 
@@ -922,7 +922,7 @@ const PackageDetails = () => {
                           <div>
                             <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Upgrade/Override Vehicle</label>
                             <select 
-                              className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold focus:ring-2 focus:ring-marigold focus:border-line0"
                               value={vehicleOverride || (recommendedFleet?.vehicles?.length === 1 ? recommendedFleet.vehicles[0].vehicleName : '') || ''}
                               onChange={(e) => setVehicleOverride(e.target.value)}
                             >
@@ -961,18 +961,18 @@ const PackageDetails = () => {
                             </div>
                             <div className="mt-1.5 border-t border-gray-100 pt-1.5">
                               {allocationRule?.packageType === 'GIT' ? (
-                                <span className="block text-[9px] font-bold text-green-600">
+                                <span className="block text-[9px] font-bold text-peacock">
                                   {allocationRule?.includeSightseeing !== false ? '✓ Bundled Group Tour (GIT)' : '✗ Excluded from GIT Package'}
                                 </span>
                               ) : (
                                 <label className="flex items-center gap-1.5 cursor-pointer select-none">
                                   <input 
                                     type="checkbox"
-                                    className="rounded text-blue-600 focus:ring-blue-500 h-3 w-3"
+                                    className="rounded text-peacock focus:ring-marigold h-3 w-3"
                                     checked={includeSightseeingOption}
                                     onChange={(e) => setIncludeSightseeingOption(e.target.checked)}
                                   />
-                                  <span className="text-[9px] text-blue-700 font-bold hover:underline">Include upfront</span>
+                                  <span className="text-[9px] text-peacock font-bold hover:underline">Include upfront</span>
                                 </label>
                               )}
                             </div>
@@ -982,7 +982,7 @@ const PackageDetails = () => {
                         <div className="border-t border-gray-200 pt-3 flex justify-between items-center flex-wrap gap-2">
                           <div>
                             <span className="text-[10px] text-gray-400 font-black uppercase tracking-wider block">Grand Dynamic Quote Total</span>
-                            <span className="text-2xl font-black text-blue-600">₹{formatCurrency(quote.totalCost)}</span>
+                            <span className="text-2xl font-black text-peacock">₹{formatCurrency(quote.totalCost)}</span>
                           </div>
                           <div className="text-right">
                             <span className="text-[10px] text-gray-400 font-black uppercase tracking-wider block">Per Adult Share</span>
@@ -996,16 +996,16 @@ const PackageDetails = () => {
               </div>
 
               {/* Pricing Card */}
-              <div className="bg-blue-50/50 border border-blue-100 rounded-xl p-6 lg:w-80 flex-shrink-0">
+              <div className="bg-peacock/5 border border-line rounded-xl p-6 lg:w-80 flex-shrink-0">
                 <div className="flex items-center text-gray-600 mb-4">
-                  <Clock className="h-5 w-5 mr-2 text-blue-500" />
+                  <Clock className="h-5 w-5 mr-2 text-peacock" />
                   <span className="font-medium text-lg">{pkg.duration?.days} Days / {pkg.duration?.nights} Nights</span>
                  </div>
                 {allocationRule && (
-                  <div className="mb-4 p-3 bg-white border border-blue-100 rounded-xl flex flex-col gap-1.5 text-xs">
+                  <div className="mb-4 p-3 bg-white border border-line rounded-xl flex flex-col gap-1.5 text-xs">
                     <div className="flex justify-between items-center">
                       <span className="font-bold text-gray-500 uppercase tracking-wide text-[9px]">Tour Type</span>
-                      <span className="font-extrabold text-blue-700 bg-blue-50 px-2 py-0.5 rounded text-[10px] uppercase">
+                      <span className="font-extrabold text-peacock bg-peacock/10 px-2 py-0.5 rounded text-[10px] uppercase">
                         {allocationRule.packageType === 'GIT' ? 'Group Tour (GIT)' : 'Private Tour (FIT)'}
                       </span>
                     </div>
@@ -1035,7 +1035,7 @@ const PackageDetails = () => {
                     {pkg.pricing?.currency || 'INR'} {formatCurrency(quote ? quote.totalCost : pkg.pricing?.finalPrice)}
                   </span>
                   {quote && A > 0 && (
-                    <span className="text-sm text-indigo-600 font-bold mt-1 bg-indigo-50 border border-indigo-100 rounded-lg px-2.5 py-1 inline-block self-start">
+                    <span className="text-sm text-peacock font-bold mt-1 bg-peacock/5 border border-peacock/20 rounded-lg px-2.5 py-1 inline-block self-start">
                       ₹{formatCurrency(perAdultCost)} per adult ({A} Adults)
                     </span>
                   )}
@@ -1050,7 +1050,7 @@ const PackageDetails = () => {
                 </div>
                 <button 
                   onClick={handleBookNow}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 px-4 rounded-lg shadow-sm hover:shadow-md transition-all"
+                  className="w-full bg-ink hover:bg-ink-soft text-white font-semibold py-3.5 px-4 rounded-lg shadow-sm hover:shadow-md transition-all"
                 >
                   Book Now
                 </button>
@@ -1058,7 +1058,7 @@ const PackageDetails = () => {
                 {isAdmin && (
                   <button 
                     onClick={() => setShowSendModal(true)}
-                    className="w-full mt-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-4 rounded-lg shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2"
+                    className="w-full mt-3 bg-peacock hover:brightness-110 text-white font-semibold py-3 px-4 rounded-lg shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2"
                   >
                     <Mail size={18} />
                     Send to Customer
@@ -1072,13 +1072,13 @@ const PackageDetails = () => {
               {pkg.inclusions && pkg.inclusions.length > 0 && (
                 <div className="bg-gray-50 rounded-xl p-6 border border-gray-100">
                   <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center">
-                    <CheckCircle2 className="h-6 w-6 text-green-500 mr-2" />
+                    <CheckCircle2 className="h-6 w-6 text-peacock mr-2" />
                     What's Included
                   </h3>
                   <ul className="space-y-3 list-none">
                     {pkg.inclusions.map((item, idx) => (
                       <li key={idx} className="flex items-start text-sm sm:text-base">
-                        <CheckCircle2 className="h-5 w-5 text-green-500 mr-3 flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-5 w-5 text-peacock mr-3 flex-shrink-0 mt-0.5" />
                         <span className="text-gray-700 break-words">{item}</span>
                       </li>
                     ))}
@@ -1109,7 +1109,7 @@ const PackageDetails = () => {
             {allocationRule?.customActivities?.length > 0 && (
               <div className="border-t border-gray-200 pt-10 mb-10 animate-in fade-in duration-200">
                 <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2.5">
-                  <Settings className="h-6 w-6 text-blue-600" />
+                  <Settings className="h-6 w-6 text-peacock" />
                   Optional Activities & Configuration Customizations
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1117,13 +1117,13 @@ const PackageDetails = () => {
                     const iconName = categories.find(c => c.name === opt.categoryName)?.icon || 'HelpCircle';
                     const IconComponent = ICON_MAP[iconName] || HelpCircle;
                     return (
-                      <div key={idx} className="flex items-center justify-between p-4 bg-white rounded-xl border border-gray-200 hover:border-blue-450 transition-all shadow-sm">
+                      <div key={idx} className="flex items-center justify-between p-4 bg-white rounded-xl border border-gray-200 hover:border-peacock/40 transition-all shadow-sm">
                         <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                          <div className="p-2.5 bg-blue-50 text-blue-600 rounded-lg shadow-sm">
+                          <div className="p-2.5 bg-peacock/10 text-peacock rounded-lg shadow-sm">
                             <IconComponent className="h-5 w-5" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-peacock bg-peacock/10 px-2 py-0.5 rounded">
                               {opt.categoryName}
                             </span>
                             <p className="text-xs font-bold text-gray-700 mt-1 leading-snug">
@@ -1150,14 +1150,14 @@ const PackageDetails = () => {
             {pkg.itinerary && pkg.itinerary.length > 0 && (
               <div className="border-t border-gray-200 pt-10">
                 <h2 className="text-2xl font-bold text-gray-900 mb-8 flex items-center">
-                  <Calendar className="h-7 w-7 text-blue-600 mr-3" />
+                  <Calendar className="h-7 w-7 text-peacock mr-3" />
                   Detailed Itinerary
                 </h2>
                 <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-200 before:to-transparent">
                   {pkg.itinerary.map((day, idx) => (
                     <div key={idx} className="relative flex flex-col md:flex-row items-start w-full mb-8">
                       {/* Timeline dot */}
-                      <div className="absolute left-0 md:left-1/2 -ml-3 md:-ml-3 mt-5 h-6 w-6 rounded-full border-4 border-white bg-blue-500 shadow-sm z-10 flex items-center justify-center"></div>
+                      <div className="absolute left-0 md:left-1/2 -ml-3 md:-ml-3 mt-5 h-6 w-6 rounded-full border-4 border-white bg-peacock/100 shadow-sm z-10 flex items-center justify-center"></div>
                       
                       {/* Left or Right spacing block for alternating timeline */}
                       {idx % 2 !== 0 && <div className="hidden md:block md:w-1/2"></div>}
@@ -1166,7 +1166,7 @@ const PackageDetails = () => {
                       <div className={`ml-10 md:ml-0 md:w-1/2 flex flex-col w-[calc(100%-2.5rem)] ${idx % 2 === 0 ? 'md:pr-10' : 'md:pl-10'}`}>
                         <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow w-full">
                           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 mb-4 text-center">
-                            <span className="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded shrink-0">Day {day.day}</span>
+                            <span className="bg-peacock/10 text-ink text-xs font-bold px-2.5 py-1 rounded shrink-0">Day {day.day}</span>
                             <h4 className="text-lg font-bold text-gray-900 leading-tight">{day.title}</h4>
                           </div>
                           <div 
@@ -1232,7 +1232,7 @@ const PackageDetails = () => {
                   <input
                     type="text"
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-marigold focus:border-line0"
                     value={bookingForm.firstName}
                     onChange={(e) => setBookingForm({...bookingForm, firstName: e.target.value})}
                   />
@@ -1241,7 +1241,7 @@ const PackageDetails = () => {
                   <label className="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
                   <input
                     type="text"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-marigold focus:border-line0"
                     value={bookingForm.lastName}
                     onChange={(e) => setBookingForm({...bookingForm, lastName: e.target.value})}
                   />
@@ -1253,7 +1253,7 @@ const PackageDetails = () => {
                 <input
                   type="email"
                   required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-marigold focus:border-line0"
                   value={bookingForm.email}
                   onChange={(e) => setBookingForm({...bookingForm, email: e.target.value})}
                 />
@@ -1264,7 +1264,7 @@ const PackageDetails = () => {
                 <input
                   type="tel"
                   required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-marigold focus:border-line0"
                   value={bookingForm.phone}
                   onChange={(e) => setBookingForm({...bookingForm, phone: e.target.value})}
                   placeholder="+91 98765 43210"
@@ -1276,7 +1276,7 @@ const PackageDetails = () => {
                 <input
                   type="text"
                   required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-marigold focus:border-line0"
                   value={bookingForm.location}
                   onChange={(e) => setBookingForm({...bookingForm, location: e.target.value})}
                 />
@@ -1286,7 +1286,7 @@ const PackageDetails = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-1">Best time to reach (Optional)</label>
                 <input
                   type="text"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-marigold focus:border-line0"
                   value={bookingForm.bestTimeToReach}
                   onChange={(e) => setBookingForm({...bookingForm, bestTimeToReach: e.target.value})}
                   placeholder="e.g. 5 PM - 7 PM"
@@ -1297,7 +1297,7 @@ const PackageDetails = () => {
                 <button
                   type="submit"
                   disabled={bookingLoading}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full bg-ink hover:bg-ink-soft text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {bookingLoading ? (
                     <>
@@ -1320,14 +1320,14 @@ const PackageDetails = () => {
       {isAdmin && showSendModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="flex items-center justify-between p-6 border-b bg-purple-600 text-white">
+            <div className="flex items-center justify-between p-6 border-b bg-peacock text-white">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-white/20 rounded-lg">
                   <Mail size={24} />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold">Send Itinerary to Customer</h3>
-                  <p className="text-xs text-purple-100 opacity-90 truncate max-w-[300px]">
+                  <p className="text-xs text-paper opacity-90 truncate max-w-[300px]">
                     {pkg?.packageCode}: {pkg?.title}
                   </p>
                 </div>
@@ -1346,7 +1346,7 @@ const PackageDetails = () => {
                     <input
                       type="text"
                       required
-                      className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                      className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all"
                       value={sendForm.firstName}
                       onChange={(e) => setSendForm({...sendForm, firstName: e.target.value})}
                       placeholder="John"
@@ -1357,7 +1357,7 @@ const PackageDetails = () => {
                   <label className="text-xs font-bold text-gray-500 uppercase tracking-wider ml-1">Last Name</label>
                   <input
                     type="text"
-                    className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                    className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all"
                     value={sendForm.lastName}
                     onChange={(e) => setSendForm({...sendForm, lastName: e.target.value})}
                     placeholder="Doe"
@@ -1372,7 +1372,7 @@ const PackageDetails = () => {
                   <input
                     type="email"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all"
                     value={sendForm.email}
                     onChange={(e) => setSendForm({...sendForm, email: e.target.value})}
                     placeholder="customer@example.com"
@@ -1387,7 +1387,7 @@ const PackageDetails = () => {
                   <input
                     type="tel"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all"
                     value={sendForm.phone}
                     onChange={(e) => setSendForm({...sendForm, phone: e.target.value})}
                     placeholder="+91 98765 43210"
@@ -1402,7 +1402,7 @@ const PackageDetails = () => {
                   <input
                     type="text"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all"
                     value={sendForm.location}
                     onChange={(e) => setSendForm({...sendForm, location: e.target.value})}
                     placeholder="Mumbai, India"
@@ -1416,7 +1416,7 @@ const PackageDetails = () => {
                   <Clock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
                     type="text"
-                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all"
                     value={sendForm.bestTimeToReach}
                     onChange={(e) => setSendForm({...sendForm, bestTimeToReach: e.target.value})}
                     placeholder="e.g. 5 PM - 7 PM"
@@ -1435,7 +1435,7 @@ const PackageDetails = () => {
                 <button
                   type="submit"
                   disabled={sendLoading}
-                  className="flex-[2] bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="flex-[2] bg-peacock hover:brightness-110 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {sendLoading ? (
                     <>

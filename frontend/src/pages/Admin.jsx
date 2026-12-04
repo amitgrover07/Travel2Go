@@ -751,7 +751,7 @@ const Admin = () => {
               
               {/* Desktop Menu Options (Hidden on Mobile) */}
               <div className="hidden lg:flex items-center space-x-1.5 lg:space-x-2">
-                <Link to="/" className="p-2 px-2.5 rounded-md flex items-center justify-center gap-1.5 text-blue-600 hover:text-blue-800 hover:bg-blue-50 transition-colors text-sm font-semibold">
+                <Link to="/" className="p-2 px-2.5 rounded-md flex items-center justify-center gap-1.5 text-peacock hover:text-ink hover:bg-peacock/10 transition-colors text-sm font-semibold">
                   <Globe className="h-5 w-5 shrink-0" />
                   <span>Website</span>
                 </Link>
@@ -762,8 +762,8 @@ const Admin = () => {
                     onClick={(e) => { e.stopPropagation(); setActiveDropdown(activeDropdown === 'packages' ? null : 'packages'); }}
                     className={`p-2 px-2.5 rounded-md flex items-center justify-center gap-1.5 transition-colors text-sm font-semibold ${
                       activeDropdown === 'packages' || view === 'packages' || view === 'customPackages'
-                        ? 'text-purple-700 bg-purple-100'
-                        : 'text-purple-600 hover:text-purple-800 hover:bg-purple-50'
+                        ? 'text-peacock bg-peacock/10'
+                        : 'text-peacock hover:text-ink hover:bg-peacock/5'
                     }`}
                   >
                     <Package className="h-5 w-5 shrink-0" />
@@ -774,8 +774,8 @@ const Admin = () => {
                     <div className="absolute left-0 mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg py-1.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
                       <button
                         onClick={() => { setView('packages'); setActiveDropdown(null); }}
-                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-purple-50 transition-colors flex items-center gap-2 ${
-                          view === 'packages' ? 'text-purple-700 bg-purple-50/50' : 'text-gray-700 hover:text-purple-700'
+                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-peacock/5 transition-colors flex items-center gap-2 ${
+                          view === 'packages' ? 'text-peacock bg-peacock/5/50' : 'text-gray-700 hover:text-peacock'
                         }`}
                       >
                         <Package className="h-4 w-4 shrink-0" />
@@ -783,8 +783,8 @@ const Admin = () => {
                       </button>
                       <button
                         onClick={() => { setView('customPackages'); fetchCustomPackages(); setActiveDropdown(null); }}
-                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-purple-50 transition-colors flex items-center gap-2 ${
-                          view === 'customPackages' ? 'text-purple-700 bg-purple-50/50' : 'text-gray-700 hover:text-purple-700'
+                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-peacock/5 transition-colors flex items-center gap-2 ${
+                          view === 'customPackages' ? 'text-peacock bg-peacock/5/50' : 'text-gray-700 hover:text-peacock'
                         }`}
                       >
                         <Star className="h-4 w-4 shrink-0" />
@@ -798,7 +798,7 @@ const Admin = () => {
                 <button
                   onClick={() => setView('leads')}
                   className={`p-2 px-2.5 rounded-md flex items-center justify-center gap-1.5 transition-colors text-sm font-semibold ${
-                    view === 'leads' ? 'text-indigo-700 bg-indigo-100' : 'text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50'
+                    view === 'leads' ? 'text-peacock bg-peacock/10' : 'text-peacock hover:text-ink hover:bg-peacock/5'
                   }`}
                 >
                   <Users className="h-5 w-5 shrink-0" />
@@ -809,7 +809,7 @@ const Admin = () => {
                 <button
                   onClick={() => setView('pmPlayground')}
                   className={`p-2 px-2.5 rounded-md flex items-center justify-center gap-1.5 transition-colors text-sm font-semibold ${
-                    view === 'pmPlayground' ? 'text-pink-700 bg-pink-100' : 'text-pink-600 hover:text-pink-800 hover:bg-pink-50'
+                    view === 'pmPlayground' ? 'text-peacock bg-peacock/10' : 'text-peacock hover:text-peacock hover:bg-peacock/10'
                   }`}
                 >
                   <Activity className="h-5 w-5 shrink-0" />
@@ -822,8 +822,8 @@ const Admin = () => {
                     onClick={(e) => { e.stopPropagation(); setActiveDropdown(activeDropdown === 'configurator' ? null : 'configurator'); }}
                     className={`p-2 px-2.5 rounded-md flex items-center justify-center gap-1.5 transition-colors text-sm font-semibold ${
                       activeDropdown === 'configurator' || view === 'configurator' || view === 'configuratorCategories' || view === 'allocationRules'
-                        ? 'text-indigo-700 bg-indigo-100'
-                        : 'text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50'
+                        ? 'text-peacock bg-peacock/10'
+                        : 'text-peacock hover:text-ink hover:bg-peacock/5'
                     }`}
                   >
                     <Sliders className="h-5 w-5 shrink-0" />
@@ -834,8 +834,8 @@ const Admin = () => {
                     <div className="absolute left-0 mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg py-1.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
                       <button
                         onClick={() => { setView('configuratorCategories'); setActiveDropdown(null); }}
-                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-indigo-50 transition-colors flex items-center gap-2 ${
-                          view === 'configuratorCategories' ? 'text-indigo-700 bg-indigo-50/50' : 'text-gray-700 hover:text-indigo-700'
+                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-peacock/5 transition-colors flex items-center gap-2 ${
+                          view === 'configuratorCategories' ? 'text-peacock bg-peacock/5/50' : 'text-gray-700 hover:text-peacock'
                         }`}
                       >
                         <List className="h-4 w-4 shrink-0" />
@@ -843,8 +843,8 @@ const Admin = () => {
                       </button>
                       <button
                         onClick={() => { setView('allocationRules'); setActiveDropdown(null); }}
-                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-indigo-50 transition-colors flex items-center gap-2 ${
-                          view === 'allocationRules' ? 'text-indigo-700 bg-indigo-50/50' : 'text-gray-700 hover:text-indigo-700'
+                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-peacock/5 transition-colors flex items-center gap-2 ${
+                          view === 'allocationRules' ? 'text-peacock bg-peacock/5/50' : 'text-gray-700 hover:text-peacock'
                         }`}
                       >
                         <Settings className="h-4 w-4 shrink-0" />
@@ -860,8 +860,8 @@ const Admin = () => {
                     onClick={(e) => { e.stopPropagation(); setActiveDropdown(activeDropdown === 'settings' ? null : 'settings'); }}
                     className={`p-2 px-2.5 rounded-md flex items-center justify-center gap-1.5 transition-colors text-sm font-semibold ${
                       activeDropdown === 'settings' || view === 'users' || view === 'settings'
-                        ? 'text-teal-700 bg-teal-100'
-                        : 'text-teal-600 hover:text-teal-800 hover:bg-teal-50'
+                        ? 'text-peacock bg-peacock/10'
+                        : 'text-peacock hover:text-peacock hover:bg-peacock/10'
                     }`}
                   >
                     <Settings className="h-5 w-5 shrink-0" />
@@ -872,8 +872,8 @@ const Admin = () => {
                     <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg py-1.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
                       <button
                         onClick={() => { setView('users'); setActiveDropdown(null); }}
-                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 transition-colors flex items-center gap-2 ${
-                          view === 'users' ? 'text-teal-700 bg-teal-50/50' : 'text-gray-700 hover:text-teal-700'
+                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-peacock/10 transition-colors flex items-center gap-2 ${
+                          view === 'users' ? 'text-peacock bg-peacock/10' : 'text-gray-700 hover:text-peacock'
                         }`}
                       >
                         <User className="h-4 w-4 shrink-0" />
@@ -881,8 +881,8 @@ const Admin = () => {
                       </button>
                       <button
                         onClick={() => { setView('settings'); setActiveDropdown(null); }}
-                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 transition-colors flex items-center gap-2 ${
-                          view === 'settings' ? 'text-teal-700 bg-teal-50/50' : 'text-gray-700 hover:text-teal-700'
+                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-peacock/10 transition-colors flex items-center gap-2 ${
+                          view === 'settings' ? 'text-peacock bg-peacock/10' : 'text-gray-700 hover:text-peacock'
                         }`}
                       >
                         <FileText className="h-4 w-4 shrink-0" />
@@ -891,7 +891,7 @@ const Admin = () => {
                       <Link
                         to="/admin/images"
                         onClick={() => setActiveDropdown(null)}
-                        className="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-teal-50 transition-colors flex items-center gap-2 text-gray-700 hover:text-teal-700"
+                        className="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-peacock/10 transition-colors flex items-center gap-2 text-gray-700 hover:text-peacock"
                       >
                         <Image className="h-4 w-4 shrink-0" />
                         <span>Media Gallery</span>
@@ -933,18 +933,18 @@ const Admin = () => {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b border-gray-200 shadow-md">
           <div className="px-4 py-3 space-y-2">
-            <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-blue-600 hover:bg-blue-50 font-semibold text-sm transition-colors">
+            <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-peacock hover:bg-peacock/10 font-semibold text-sm transition-colors">
               <Globe className="h-5 w-5 shrink-0" />
               <span>Website</span>
             </Link>
-            <Link to="/admin/images" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-blue-600 hover:bg-blue-50 font-semibold text-sm transition-colors">
+            <Link to="/admin/images" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-peacock hover:bg-peacock/10 font-semibold text-sm transition-colors">
               <Image className="h-5 w-5 shrink-0" />
               <span>Gallery</span>
             </Link>
             <button
               onClick={() => { setView('packages'); setMobileMenuOpen(false); }}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-semibold text-sm transition-colors ${
-                view === 'packages' ? 'text-blue-700 bg-blue-50' : 'text-blue-600 hover:bg-blue-50/50'
+                view === 'packages' ? 'text-peacock bg-peacock/10' : 'text-peacock hover:bg-peacock/5'
               }`}
             >
               <Package className="h-5 w-5 shrink-0" />
@@ -953,7 +953,7 @@ const Admin = () => {
             <button
               onClick={() => { setView('customPackages'); fetchCustomPackages(); setMobileMenuOpen(false); }}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-semibold text-sm transition-colors ${
-                view === 'customPackages' ? 'text-purple-700 bg-purple-50' : 'text-purple-600 hover:bg-purple-50/50'
+                view === 'customPackages' ? 'text-peacock bg-peacock/5' : 'text-peacock hover:bg-peacock/5/50'
               }`}
             >
               <Star className="h-5 w-5 shrink-0" />
@@ -962,7 +962,7 @@ const Admin = () => {
             <button
               onClick={() => { setView('leads'); setMobileMenuOpen(false); }}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-semibold text-sm transition-colors ${
-                view === 'leads' ? 'text-indigo-700 bg-indigo-50' : 'text-indigo-600 hover:bg-indigo-50/50'
+                view === 'leads' ? 'text-peacock bg-peacock/5' : 'text-peacock hover:bg-peacock/5/50'
               }`}
             >
               <Users className="h-5 w-5 shrink-0" />
@@ -971,16 +971,16 @@ const Admin = () => {
             <button
               onClick={() => { setView('pmPlayground'); setMobileMenuOpen(false); }}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-semibold text-sm transition-colors ${
-                view === 'pmPlayground' ? 'text-pink-700 bg-pink-55/10' : 'text-pink-600 hover:bg-pink-50/50'
+                view === 'pmPlayground' ? 'text-peacock bg-peacock/10' : 'text-peacock hover:bg-peacock/10'
               }`}
             >
-              <Activity className="h-5 w-5 shrink-0 text-pink-500" />
+              <Activity className="h-5 w-5 shrink-0 text-peacock" />
               <span>PM Playground</span>
             </button>
             <button
               onClick={() => { setView('users'); setMobileMenuOpen(false); }}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-semibold text-sm transition-colors ${
-                view === 'users' ? 'text-teal-700 bg-teal-50' : 'text-teal-600 hover:bg-teal-50/50'
+                view === 'users' ? 'text-peacock bg-peacock/10' : 'text-peacock hover:bg-peacock/10'
               }`}
             >
               <User className="h-5 w-5 shrink-0" />
@@ -989,7 +989,7 @@ const Admin = () => {
             <button
               onClick={() => { setView('configuratorCategories'); setMobileMenuOpen(false); }}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-semibold text-sm transition-colors ${
-                view === 'configuratorCategories' ? 'text-teal-700 bg-teal-50' : 'text-teal-600 hover:bg-teal-50/50'
+                view === 'configuratorCategories' ? 'text-peacock bg-peacock/10' : 'text-peacock hover:bg-peacock/10'
               }`}
             >
               <List className="h-5 w-5 shrink-0" />
@@ -998,7 +998,7 @@ const Admin = () => {
             <button
               onClick={() => { setView('allocationRules'); setMobileMenuOpen(false); }}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-semibold text-sm transition-colors ${
-                view === 'allocationRules' ? 'text-indigo-700 bg-indigo-50' : 'text-indigo-600 hover:bg-indigo-50/50'
+                view === 'allocationRules' ? 'text-peacock bg-peacock/5' : 'text-peacock hover:bg-peacock/5/50'
               }`}
             >
               <Settings className="h-5 w-5 shrink-0" />
@@ -1007,7 +1007,7 @@ const Admin = () => {
             <button
               onClick={() => { setView(view === 'settings' ? 'packages' : 'settings'); setMobileMenuOpen(false); }}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-semibold text-sm transition-colors ${
-                view === 'settings' ? 'text-blue-700 bg-blue-50' : 'text-blue-600 hover:bg-blue-50/50'
+                view === 'settings' ? 'text-peacock bg-peacock/10' : 'text-peacock hover:bg-peacock/5'
               }`}
             >
               <Settings className="h-5 w-5 shrink-0" />
@@ -1048,7 +1048,7 @@ const Admin = () => {
           {view === 'settings' && (
             <div className="w-full bg-white p-8 rounded-lg shadow-sm border border-gray-200">
               <div className="flex items-center gap-3 mb-6 border-b pb-4">
-                <FileText className="h-6 w-6 text-blue-600" />
+                <FileText className="h-6 w-6 text-peacock" />
                 <h2 className="text-2xl font-bold text-gray-900">Global Terms & Conditions</h2>
               </div>
               <p className="text-gray-500 mb-6 italic">
@@ -1069,7 +1069,7 @@ const Admin = () => {
                 <button 
                   onClick={handleSaveGlobalTerms}
                   disabled={savingSettings}
-                  className="flex items-center px-8 py-3 border border-transparent rounded-md text-white bg-blue-600 hover:bg-blue-700 shadow-md font-bold text-lg disabled:bg-blue-400 transition-all"
+                  className="flex items-center px-8 py-3 border border-transparent rounded-md text-white bg-ink hover:bg-ink-soft shadow-md font-bold text-lg disabled:bg-peacock/10 transition-all"
                 >
                   {savingSettings ? 'Saving...' : 'Save Global Terms'}
                 </button>
@@ -1087,11 +1087,11 @@ const Admin = () => {
 
                 {/* ── Clone from existing package panel ── */}
                 {!editingId && (
-                  <div className="mb-6 rounded-lg border border-dashed border-blue-300 bg-blue-50 overflow-hidden">
+                  <div className="mb-6 rounded-lg border border-dashed border-peacock/30 bg-peacock/10 overflow-hidden">
                     <button
                       type="button"
                       onClick={() => { setClonePanelOpen(o => !o); setCloneStatus(null); }}
-                      className="w-full flex items-center justify-between px-4 py-3 text-blue-700 hover:bg-blue-100 transition-colors"
+                      className="w-full flex items-center justify-between px-4 py-3 text-peacock hover:bg-peacock/10 transition-colors"
                     >
                       <span className="flex items-center gap-2 font-semibold text-sm">
                         <Copy size={16} />
@@ -1101,8 +1101,8 @@ const Admin = () => {
                     </button>
 
                     {clonePanelOpen && (
-                      <div className="px-4 pb-4 pt-2 border-t border-blue-200">
-                        <p className="text-xs text-blue-600 mb-3">
+                      <div className="px-4 pb-4 pt-2 border-t border-peacock/30">
+                        <p className="text-xs text-peacock mb-3">
                           Enter the source package code below. All fields will be pre-filled so you can make adjustments before saving as a new package.
                         </p>
                         <div className="flex gap-2">
@@ -1116,7 +1116,7 @@ const Admin = () => {
                             className={`flex-1 rounded border p-2 text-sm font-mono uppercase tracking-wider bg-white focus:outline-none focus:ring-2 ${
                               cloneStatus === 'success' ? 'border-green-400 focus:ring-green-300' :
                               cloneStatus === 'error'   ? 'border-red-400 focus:ring-red-300' :
-                              'border-blue-300 focus:ring-blue-300'
+                              'border-peacock/30 focus:ring-marigold'
                             }`}
                           />
                           <button
@@ -1124,7 +1124,7 @@ const Admin = () => {
                             type="button"
                             onClick={handleCloneFetch}
                             disabled={cloneFetching || !cloneCode.trim()}
-                            className="flex items-center gap-2 px-4 py-2 rounded bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:bg-blue-300 transition-colors whitespace-nowrap"
+                            className="flex items-center gap-2 px-4 py-2 rounded bg-ink text-white text-sm font-semibold hover:bg-ink-soft disabled:bg-peacock/10 transition-colors whitespace-nowrap"
                           >
                             {cloneFetching
                               ? <span className="animate-spin inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full" />
@@ -1160,14 +1160,14 @@ const Admin = () => {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-gray-700">Status</label>
-                        <select name="status" value={formData.status} onChange={handleTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border bg-white">
+                        <select name="status" value={formData.status} onChange={handleTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-line0 focus:ring-marigold p-2 border bg-white">
                           <option value="ACTIVE">ACTIVE</option>
                           <option value="INACTIVE">INACTIVE</option>
                         </select>
                       </div>
                       <div className="col-span-2">
                         <label className="block text-sm font-medium text-gray-700">Package Type</label>
-                        <select name="packageType" value={formData.packageType} onChange={handleTopLevelChange} className="mt-1 block w-full rounded-md border-blue-200 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border bg-white font-semibold text-blue-700">
+                        <select name="packageType" value={formData.packageType} onChange={handleTopLevelChange} className="mt-1 block w-full rounded-md border-peacock/30 shadow-sm focus:border-line0 focus:ring-marigold p-2 border bg-white font-semibold text-peacock">
                           <option value="Domestic">Domestic</option>
                           <option value="International">International</option>
                         </select>
@@ -1175,11 +1175,11 @@ const Admin = () => {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700">Title</label>
-                      <input type="text" name="title" value={formData.title} onChange={handleTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border bg-white" />
+                      <input type="text" name="title" value={formData.title} onChange={handleTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-line0 focus:ring-marigold p-2 border bg-white" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700">Destination</label>
-                      <input type="text" name="destination" value={formData.destination} onChange={handleTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border bg-white" />
+                      <input type="text" name="destination" value={formData.destination} onChange={handleTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-line0 focus:ring-marigold p-2 border bg-white" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">Overview</label>
@@ -1233,7 +1233,7 @@ const Admin = () => {
                   <div className="space-y-4 bg-gray-50 p-4 rounded-md">
                     <div className="flex justify-between items-center mb-2">
                       <h3 className="font-semibold text-gray-700">Media</h3>
-                      {uploading && <span className="text-sm text-blue-600 animate-pulse">Uploading to Cloud...</span>}
+                      {uploading && <span className="text-sm text-peacock">Uploading to Cloud...</span>}
                     </div>
                     
                     <div>
@@ -1251,7 +1251,7 @@ const Admin = () => {
                     <div>
                       <div className="flex justify-between items-center mb-1 mt-4">
                         <label className="block text-sm text-gray-600">Gallery URLs</label>
-                        <button type="button" onClick={() => addArrayStringItem('galleryUrls')} className="text-blue-600 hover:text-blue-800"><Plus size={16}/></button>
+                        <button type="button" onClick={() => addArrayStringItem('galleryUrls')} className="text-peacock hover:text-ink"><Plus size={16}/></button>
                       </div>
                       {formData.media.galleryUrls.map((url, index) => (
                         <div key={index} className="flex gap-2 mb-2">
@@ -1277,7 +1277,7 @@ const Admin = () => {
                     <div className="bg-gray-50 p-4 rounded-md">
                       <div className="flex justify-between items-center mb-2">
                         <h3 className="font-semibold text-gray-700">Inclusions</h3>
-                        <button type="button" onClick={() => addArrayStringItem('inclusions')} className="text-blue-600 hover:text-blue-800"><Plus size={16}/></button>
+                        <button type="button" onClick={() => addArrayStringItem('inclusions')} className="text-peacock hover:text-ink"><Plus size={16}/></button>
                       </div>
                       {formData.inclusions.map((item, index) => (
                         <div key={index} className="flex mb-2">
@@ -1289,7 +1289,7 @@ const Admin = () => {
                     <div className="bg-gray-50 p-4 rounded-md">
                       <div className="flex justify-between items-center mb-2">
                         <h3 className="font-semibold text-gray-700">Exclusions</h3>
-                        <button type="button" onClick={() => addArrayStringItem('exclusions')} className="text-blue-600 hover:text-blue-800"><Plus size={16}/></button>
+                        <button type="button" onClick={() => addArrayStringItem('exclusions')} className="text-peacock hover:text-ink"><Plus size={16}/></button>
                       </div>
                       {formData.exclusions.map((item, index) => (
                         <div key={index} className="flex mb-2">
@@ -1311,7 +1311,7 @@ const Admin = () => {
                           </p>
                         )}
                       </div>
-                      <button type="button" onClick={addItineraryDay} className="flex items-center text-sm text-blue-600 hover:text-blue-800 font-medium">
+                      <button type="button" onClick={addItineraryDay} className="flex items-center text-sm text-peacock hover:text-ink font-medium">
                         <Plus size={16} className="mr-1"/> Add Day
                       </button>
                     </div>
@@ -1407,7 +1407,7 @@ const Admin = () => {
                         Cancel
                       </button>
                     )}
-                    <button type="submit" disabled={uploading || saving} className="flex items-center px-6 py-2 border border-transparent rounded-md text-white bg-blue-600 hover:bg-blue-700 shadow-sm font-medium disabled:bg-blue-400">
+                    <button type="submit" disabled={uploading || saving} className="flex items-center px-6 py-2 border border-transparent rounded-md text-white bg-ink hover:bg-ink-soft shadow-sm font-medium disabled:bg-peacock/10">
                       {saving ? 'Saving...' : (editingId ? 'Update Package' : 'Save Package')}
                     </button>
                   </div>
@@ -1442,7 +1442,7 @@ const Admin = () => {
                       value={packageSearch}
                       onChange={e => setPackageSearch(e.target.value)}
                       placeholder="Search by code, name, destination, type…"
-                      className="w-full pl-9 pr-8 py-2 text-sm border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-400"
+                      className="w-full pl-9 pr-8 py-2 text-sm border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-marigold focus:border-peacock/30"
                     />
                     {packageSearch && (
                       <button
@@ -1476,7 +1476,7 @@ const Admin = () => {
                           <button
                             type="button"
                             onClick={() => setPackageSearch('')}
-                            className="mt-2 text-xs text-blue-500 hover:underline"
+                            className="mt-2 text-xs text-peacock hover:underline"
                           >Clear search</button>
                         </div>
                       );
@@ -1503,7 +1503,7 @@ const Admin = () => {
                       >
                         {/* Blue left accent bar */}
                         <div
-                          className="w-1 flex-shrink-0 bg-blue-500 opacity-0 group-hover:opacity-100"
+                          className="w-1 flex-shrink-0 bg-peacock/100 opacity-0 group-hover:opacity-100"
                           style={{ transition: 'opacity 0.18s ease' }}
                         />
 
@@ -1530,7 +1530,7 @@ const Admin = () => {
                               {pkg.status}
                             </span>
                             {pkg.packageType && (
-                              <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2 py-0.5 rounded">
+                              <span className="text-[10px] font-semibold bg-peacock/10 text-peacock px-2 py-0.5 rounded">
                                 {pkg.packageType}
                               </span>
                             )}
@@ -1554,7 +1554,7 @@ const Admin = () => {
 
                           {/* Price + duration */}
                           <div className="flex gap-3 text-xs font-semibold mt-1.5">
-                            <span className="text-blue-600">{pkg.pricing?.currency} {formatCurrency(pkg.pricing?.finalPrice)}</span>
+                            <span className="text-peacock">{pkg.pricing?.currency} {formatCurrency(pkg.pricing?.finalPrice)}</span>
                             <span className="text-gray-500">{pkg.duration?.days}D / {pkg.duration?.nights}N</span>
                           </div>
                         </div>
@@ -1562,7 +1562,7 @@ const Admin = () => {
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 flex flex-col gap-1.5">
                           <button
                             onClick={() => handleOpenSendModal(pkg, false)}
-                            className="text-purple-500 hover:text-white hover:bg-purple-500 p-1.5 rounded-md border border-purple-200 hover:border-purple-500"
+                            className="text-peacock hover:text-white hover:bg-peacock/50 p-1.5 rounded-md border border-peacock/30 hover:border-peacock"
                             title="Send to Customer"
                             style={{ transition: 'all 0.15s ease' }}
                           >
@@ -1570,7 +1570,7 @@ const Admin = () => {
                           </button>
                           <button
                             onClick={() => handleEdit(pkg)}
-                            className="text-blue-500 hover:text-white hover:bg-blue-500 p-1.5 rounded-md border border-blue-200 hover:border-blue-500"
+                            className="text-peacock hover:text-white hover:bg-peacock/100 p-1.5 rounded-md border border-peacock/30 hover:border-line0"
                             style={{ transition: 'all 0.15s ease' }}
                           >
                             <Edit2 size={15} />
@@ -1601,11 +1601,11 @@ const Admin = () => {
 
                 {/* ── Clone from existing package panel (for Custom) ── */}
                 {!customEditingId && (
-                  <div className="mb-6 rounded-lg border border-dashed border-purple-300 bg-purple-50 overflow-hidden">
+                  <div className="mb-6 rounded-lg border border-dashed border-peacock/30 bg-peacock/5 overflow-hidden">
                     <button
                       type="button"
                       onClick={() => { setCustomClonePanelOpen(o => !o); setCustomCloneStatus(null); }}
-                      className="w-full flex items-center justify-between px-4 py-3 text-purple-700 hover:bg-purple-100 transition-colors"
+                      className="w-full flex items-center justify-between px-4 py-3 text-peacock hover:bg-peacock/10 transition-colors"
                     >
                       <span className="flex items-center gap-2 font-semibold text-sm">
                         <Copy size={16} />
@@ -1615,8 +1615,8 @@ const Admin = () => {
                     </button>
 
                     {customClonePanelOpen && (
-                      <div className="px-4 pb-4 pt-2 border-t border-purple-200">
-                        <p className="text-xs text-purple-600 mb-3">
+                      <div className="px-4 pb-4 pt-2 border-t border-peacock/30">
+                        <p className="text-xs text-peacock mb-3">
                           Enter the source package code (PKG-xxx or CUSPKG-xxx). All fields will be pre-filled so you can adjust and save as a new custom package.
                         </p>
                         <div className="flex gap-2">
@@ -1629,14 +1629,14 @@ const Admin = () => {
                             className={`flex-1 rounded border p-2 text-sm font-mono uppercase tracking-wider bg-white focus:outline-none focus:ring-2 ${
                               customCloneStatus === 'success' ? 'border-green-400 focus:ring-green-300' :
                               customCloneStatus === 'error'   ? 'border-red-400 focus:ring-red-300' :
-                              'border-purple-300 focus:ring-purple-300'
+                              'border-peacock/30 focus:ring-marigold'
                             }`}
                           />
                           <button
                             type="button"
                             onClick={handleCustomCloneFetch}
                             disabled={customCloneFetching || !customCloneCode.trim()}
-                            className="flex items-center gap-2 px-4 py-2 rounded bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 disabled:bg-purple-300 transition-colors whitespace-nowrap"
+                            className="flex items-center gap-2 px-4 py-2 rounded bg-peacock text-white text-sm font-semibold hover:brightness-110 disabled:bg-peacock/10 transition-colors whitespace-nowrap"
                           >
                             {customCloneFetching
                               ? <span className="animate-spin inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full" />
@@ -1657,8 +1657,8 @@ const Admin = () => {
                 <form onSubmit={handleCustomSubmit} className="space-y-6">
                   
                   {/* Basic Info */}
-                  <div className="space-y-4 bg-gray-50 p-4 rounded-md border-l-4 border-purple-500">
-                    <h3 className="font-semibold text-purple-700">Basic Info</h3>
+                  <div className="space-y-4 bg-gray-50 p-4 rounded-md border-l-4 border-peacock">
+                    <h3 className="font-semibold text-peacock">Basic Info</h3>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-medium text-gray-700">Package Code (Auto)</label>
@@ -1666,23 +1666,23 @@ const Admin = () => {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-gray-700">Status</label>
-                        <select name="status" value={customFormData.status} onChange={handleCustomTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-purple-500 focus:ring-purple-500 p-2 border bg-white">
+                        <select name="status" value={customFormData.status} onChange={handleCustomTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-peacock focus:ring-marigold p-2 border bg-white">
                           <option value="ACTIVE">ACTIVE</option>
                           <option value="INACTIVE">INACTIVE</option>
                         </select>
                       </div>
                       <div className="col-span-2">
                         <label className="block text-sm font-medium text-gray-700">Package Type</label>
-                        <input readOnly type="text" value="Custom" className="mt-1 block w-full rounded-md border-purple-200 shadow-sm p-2 border bg-purple-50 font-semibold text-purple-700 cursor-not-allowed" />
+                        <input readOnly type="text" value="Custom" className="mt-1 block w-full rounded-md border-peacock/30 shadow-sm p-2 border bg-peacock/5 font-semibold text-peacock cursor-not-allowed" />
                       </div>
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700">Title</label>
-                      <input type="text" name="title" value={customFormData.title} onChange={handleCustomTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-purple-500 focus:ring-purple-500 p-2 border bg-white" />
+                      <input type="text" name="title" value={customFormData.title} onChange={handleCustomTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-peacock focus:ring-marigold p-2 border bg-white" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700">Destination</label>
-                      <input type="text" name="destination" value={customFormData.destination} onChange={handleCustomTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-purple-500 focus:ring-purple-500 p-2 border bg-white" />
+                      <input type="text" name="destination" value={customFormData.destination} onChange={handleCustomTopLevelChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-peacock focus:ring-marigold p-2 border bg-white" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">Overview</label>
@@ -1699,8 +1699,8 @@ const Admin = () => {
 
                   {/* Duration & Pricing */}
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-4 bg-gray-50 p-4 rounded-md border-l-4 border-purple-400">
-                      <h3 className="font-semibold text-purple-700">Duration</h3>
+                    <div className="space-y-4 bg-gray-50 p-4 rounded-md border-l-4 border-peacock/30">
+                      <h3 className="font-semibold text-peacock">Duration</h3>
                       <div>
                         <label className="block text-sm text-gray-600">Days</label>
                         <input type="number" value={customFormData.duration.days} onChange={(e) => handleCustomNestedChange('duration', 'days', e.target.value)} className="w-full rounded border p-2 bg-white" />
@@ -1711,8 +1711,8 @@ const Admin = () => {
                       </div>
                     </div>
 
-                    <div className="space-y-4 bg-gray-50 p-4 rounded-md border-l-4 border-purple-400">
-                      <h3 className="font-semibold text-purple-700">Pricing</h3>
+                    <div className="space-y-4 bg-gray-50 p-4 rounded-md border-l-4 border-peacock/30">
+                      <h3 className="font-semibold text-peacock">Pricing</h3>
                       <div className="grid grid-cols-2 gap-2">
                         <div>
                           <label className="block text-sm text-gray-600">Currency</label>
@@ -1727,25 +1727,25 @@ const Admin = () => {
                           <input type="number" value={customFormData.pricing.discountPercentage} onChange={(e) => handleCustomNestedChange('pricing', 'discountPercentage', e.target.value)} className="w-full rounded border p-2 bg-white" />
                         </div>
                         <div>
-                          <label className="block text-sm font-bold text-purple-800">Final Price (Auto)</label>
-                          <input readOnly type="number" value={customFormData.pricing.finalPrice} className="w-full rounded border p-2 bg-purple-100 font-bold" />
+                          <label className="block text-sm font-bold text-ink">Final Price (Auto)</label>
+                          <input readOnly type="number" value={customFormData.pricing.finalPrice} className="w-full rounded border p-2 bg-peacock/10 font-bold" />
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Media */}
-                  <div className="space-y-4 bg-gray-50 p-4 rounded-md border-l-4 border-purple-400">
+                  <div className="space-y-4 bg-gray-50 p-4 rounded-md border-l-4 border-peacock/30">
                     <div className="flex justify-between items-center mb-2">
-                      <h3 className="font-semibold text-purple-700">Media</h3>
-                      {uploading && <span className="text-xs text-purple-600 animate-pulse font-medium">Uploading...</span>}
+                      <h3 className="font-semibold text-peacock">Media</h3>
+                      {uploading && <span className="text-xs text-peacock font-medium">Uploading...</span>}
                     </div>
                     
                     <div>
                       <label className="block text-sm text-gray-600">Thumbnail URL</label>
                       <div className="flex gap-2">
                         <input type="text" value={customFormData.media.thumbnailUrl} onChange={(e) => handleCustomNestedChange('media', 'thumbnailUrl', e.target.value)} className="flex-1 rounded border p-2 bg-white text-sm" placeholder="https://..." />
-                        <label className="cursor-pointer flex items-center justify-center px-3 border border-purple-200 rounded bg-white hover:bg-purple-50 text-purple-600">
+                        <label className="cursor-pointer flex items-center justify-center px-3 border border-peacock/30 rounded bg-white hover:bg-peacock/5 text-peacock">
                           <Upload size={18} />
                           <input type="file" accept="image/*" className="hidden" onChange={(e) => handleCustomImageUpload(e, 'thumbnail', null, '')} disabled={uploading} />
                         </label>
@@ -1755,12 +1755,12 @@ const Admin = () => {
                     <div>
                       <div className="flex justify-between items-center mb-1 mt-4">
                         <label className="block text-sm text-gray-600">Gallery URLs</label>
-                        <button type="button" onClick={() => addCustomArrayItem('galleryUrls')} className="text-purple-600 hover:text-purple-800"><Plus size={16}/></button>
+                        <button type="button" onClick={() => addCustomArrayItem('galleryUrls')} className="text-peacock hover:text-ink"><Plus size={16}/></button>
                       </div>
                       {customFormData.media.galleryUrls.map((url, idx) => (
                         <div key={idx} className="flex gap-2 mb-2">
                           <input type="text" value={url} onChange={(e) => handleCustomArrayChange('galleryUrls', idx, e.target.value)} className="flex-1 rounded border p-2 bg-white text-sm" placeholder="https://..." />
-                          <label className="cursor-pointer flex items-center justify-center px-3 border border-purple-200 rounded bg-white hover:bg-purple-50 text-purple-600">
+                          <label className="cursor-pointer flex items-center justify-center px-3 border border-peacock/30 rounded bg-white hover:bg-peacock/5 text-peacock">
                             <Upload size={16} />
                             <input type="file" accept="image/*" className="hidden" onChange={(e) => handleCustomImageUpload(e, 'gallery', idx, '')} disabled={uploading} />
                           </label>
@@ -1804,17 +1804,17 @@ const Admin = () => {
                   </div>
 
                   {/* Itinerary with Drag-and-Drop */}
-                  <div className="bg-gray-50 p-4 rounded-md border-l-4 border-purple-500">
+                  <div className="bg-gray-50 p-4 rounded-md border-l-4 border-peacock">
                     <div className="flex justify-between items-center mb-4 border-b pb-2">
                       <div>
-                        <h3 className="font-semibold text-purple-700">Itinerary</h3>
+                        <h3 className="font-semibold text-peacock">Itinerary</h3>
                         {customFormData.itinerary.length > 1 && (
                           <p className="text-[10px] text-gray-400 mt-0.5 flex items-center gap-1">
                             <GripVertical size={10} /> Drag handle to reorder
                           </p>
                         )}
                       </div>
-                      <button type="button" onClick={addCustomItineraryDay} className="flex items-center text-sm text-purple-600 hover:text-purple-800 font-medium">
+                      <button type="button" onClick={addCustomItineraryDay} className="flex items-center text-sm text-peacock hover:text-ink font-medium">
                         <Plus size={16} className="mr-1"/> Add Day
                       </button>
                     </div>
@@ -1880,7 +1880,7 @@ const Admin = () => {
                     {customEditingId && (
                       <button type="button" onClick={() => { setCustomEditingId(null); setCustomFormData({ ...defaultCustomForm, packageCode: getNextCustomPackageCode(customPackages) }); }} className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50">Cancel</button>
                     )}
-                    <button type="submit" disabled={uploading || customSaving} className="flex items-center px-6 py-2 border border-transparent rounded-md text-white bg-purple-600 hover:bg-purple-700 shadow-sm font-medium disabled:bg-purple-400">
+                    <button type="submit" disabled={uploading || customSaving} className="flex items-center px-6 py-2 border border-transparent rounded-md text-white bg-peacock hover:brightness-110 shadow-sm font-medium disabled:bg-peacock/10">
                       {customSaving ? 'Saving...' : (customEditingId ? 'Update Custom Package' : 'Save Custom Package')}
                     </button>
                   </div>
@@ -1898,22 +1898,22 @@ const Admin = () => {
                 </div>
                 <div className="overflow-y-auto flex-1 p-4 space-y-4">
                   {customPackages.filter(p => p.packageCode?.toLowerCase().includes(customPackageSearch.toLowerCase()) || p.title?.toLowerCase().includes(customPackageSearch.toLowerCase())).map(pkg => (
-                    <div key={pkg.id} className="group relative flex gap-4 rounded-xl border border-gray-200 bg-white p-3 hover:border-purple-500 transition-all">
+                    <div key={pkg.id} className="group relative flex gap-4 rounded-xl border border-gray-200 bg-white p-3 hover:border-peacock transition-all">
                       <div className="w-20 h-20 flex-shrink-0 overflow-hidden rounded-lg">
                         <img src={pkg.media?.thumbnailUrl || 'https://via.placeholder.com/150'} alt={pkg.title} className="w-full h-full object-cover" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex gap-2 mb-1">
-                          <span className="text-[10px] font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded">{pkg.packageCode}</span>
+                          <span className="text-[10px] font-bold bg-peacock/10 text-peacock px-2 py-0.5 rounded">{pkg.packageCode}</span>
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${pkg.status === 'ACTIVE' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{pkg.status}</span>
                         </div>
                         <h3 className="font-bold text-gray-900 text-sm truncate">{pkg.title}</h3>
                         <p className="text-xs text-gray-500 truncate">{pkg.destination}</p>
-                        <div className="mt-1 text-xs font-semibold text-purple-600">{pkg.pricing?.currency} {formatCurrency(pkg.pricing?.finalPrice)}</div>
+                        <div className="mt-1 text-xs font-semibold text-peacock">{pkg.pricing?.currency} {formatCurrency(pkg.pricing?.finalPrice)}</div>
                       </div>
                       <div className="flex flex-col gap-2">
-                        <button onClick={() => handleOpenSendModal(pkg, true)} className="text-purple-500 p-1.5 rounded hover:bg-purple-50" title="Send to Customer"><Mail size={15} /></button>
-                        <button onClick={() => handleCustomEdit(pkg)} className="text-blue-500 p-1.5 rounded hover:bg-blue-50"><Edit2 size={15} /></button>
+                        <button onClick={() => handleOpenSendModal(pkg, true)} className="text-peacock p-1.5 rounded hover:bg-peacock/5" title="Send to Customer"><Mail size={15} /></button>
+                        <button onClick={() => handleCustomEdit(pkg)} className="text-peacock p-1.5 rounded hover:bg-peacock/10"><Edit2 size={15} /></button>
                         <button onClick={() => handleCustomDelete(pkg.id)} className="text-red-500 p-1.5 rounded hover:bg-red-50"><Trash2 size={15} /></button>
                       </div>
                     </div>
@@ -1954,14 +1954,14 @@ const Admin = () => {
       {showSendModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="flex items-center justify-between p-6 border-b bg-purple-600 text-white">
+            <div className="flex items-center justify-between p-6 border-b bg-peacock text-white">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-white/20 rounded-lg">
                   <Mail size={24} />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold">Send Itinerary to Customer</h3>
-                  <p className="text-xs text-purple-100 opacity-90 truncate max-w-[300px]">
+                  <p className="text-xs text-paper opacity-90 truncate max-w-[300px]">
                     {sendPackage?.packageCode}: {sendPackage?.title}
                   </p>
                 </div>
@@ -1980,7 +1980,7 @@ const Admin = () => {
                     <input
                       type="text"
                       required
-                      className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                      className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all"
                       value={sendForm.firstName}
                       onChange={(e) => setSendForm({...sendForm, firstName: e.target.value})}
                       placeholder="John"
@@ -1991,7 +1991,7 @@ const Admin = () => {
                   <label className="text-xs font-bold text-gray-500 uppercase tracking-wider ml-1">Last Name</label>
                   <input
                     type="text"
-                    className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                    className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all"
                     value={sendForm.lastName}
                     onChange={(e) => setSendForm({...sendForm, lastName: e.target.value})}
                     placeholder="Doe"
@@ -2006,7 +2006,7 @@ const Admin = () => {
                   <input
                     type="email"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all"
                     value={sendForm.email}
                     onChange={(e) => setSendForm({...sendForm, email: e.target.value})}
                     placeholder="customer@example.com"
@@ -2021,7 +2021,7 @@ const Admin = () => {
                   <input
                     type="tel"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all"
                     value={sendForm.phone}
                     onChange={(e) => setSendForm({...sendForm, phone: e.target.value})}
                     placeholder="+91 98765 43210"
@@ -2036,7 +2036,7 @@ const Admin = () => {
                   <input
                     type="text"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all"
                     value={sendForm.location}
                     onChange={(e) => setSendForm({...sendForm, location: e.target.value})}
                     placeholder="Mumbai, India"
@@ -2055,7 +2055,7 @@ const Admin = () => {
                 <button
                   type="submit"
                   disabled={sendLoading}
-                  className="flex-[2] bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="flex-[2] bg-peacock hover:brightness-110 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {sendLoading ? (
                     <>
