@@ -141,7 +141,7 @@ export default function AdminConfiguratorCategories() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Hotel Stay, Daily Taxi"
-              className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all text-sm outline-none"
+              className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all text-sm outline-none"
             />
           </div>
 
@@ -161,8 +161,8 @@ export default function AdminConfiguratorCategories() {
                     title={iconName}
                     className={`flex items-center justify-center p-3 rounded-xl transition-all ${
                       isSelected 
-                        ? 'bg-teal-600 text-white shadow-md shadow-teal-600/20 scale-105' 
-                        : 'bg-white text-gray-600 hover:text-teal-600 hover:bg-teal-50 border border-gray-100'
+                        ? 'bg-ink text-white shadow-md shadow-teal-600/20 scale-105' 
+                        : 'bg-white text-gray-600 hover:text-peacock hover:bg-peacock/10 border border-gray-100'
                     }`}
                   >
                     <IconComponent className="h-5 w-5" />
@@ -174,12 +174,12 @@ export default function AdminConfiguratorCategories() {
 
           {/* Preview Panel */}
           {name.trim() && (
-            <div className="p-4 bg-teal-50/50 rounded-2xl border border-teal-100/50 flex items-center gap-3">
-              <div className="p-2.5 bg-teal-600 text-white rounded-xl shadow-md shadow-teal-600/10">
+            <div className="p-4 bg-peacock/10 rounded-2xl border border-peacock/30 flex items-center gap-3">
+              <div className="p-2.5 bg-ink text-white rounded-xl shadow-md shadow-teal-600/10">
                 {React.createElement(ICON_MAP[selectedIcon] || HelpCircle, { className: 'h-5 w-5' })}
               </div>
               <div>
-                <p className="text-[10px] font-bold text-teal-600 uppercase tracking-wider">Preview</p>
+                <p className="text-[10px] font-bold text-peacock uppercase tracking-wider">Preview</p>
                 <p className="text-sm font-semibold text-gray-800">{name}</p>
               </div>
             </div>
@@ -198,7 +198,7 @@ export default function AdminConfiguratorCategories() {
             <button
               type="submit"
               disabled={saving}
-              className="flex-[2] bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 px-4 rounded-xl shadow-lg shadow-teal-600/15 hover:shadow-xl hover:shadow-teal-600/20 transition-all disabled:opacity-50 text-sm flex items-center justify-center gap-1.5"
+              className="flex-[2] bg-ink hover:bg-ink text-white font-bold py-2.5 px-4 rounded-xl shadow-lg shadow-teal-600/15 hover:shadow-xl hover:shadow-teal-600/20 transition-all disabled:opacity-50 text-sm flex items-center justify-center gap-1.5"
             >
               <Plus size={16} />
               {saving ? 'Saving...' : (editingId ? 'Update Category' : 'Create Category')}
@@ -218,7 +218,7 @@ export default function AdminConfiguratorCategories() {
 
         {loading ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-2">
-            <div className="w-8 h-8 border-4 border-teal-600 border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-peacock border-t-transparent rounded-full animate-spin" />
             <span className="text-sm font-medium text-gray-500">Loading categories...</span>
           </div>
         ) : categories.length === 0 ? (
@@ -234,10 +234,10 @@ export default function AdminConfiguratorCategories() {
               return (
                 <div 
                   key={category.id} 
-                  className="flex items-center justify-between p-4 rounded-xl border border-gray-100 hover:border-teal-500 hover:shadow-md hover:shadow-teal-600/5 transition-all group bg-white"
+                  className="flex items-center justify-between p-4 rounded-xl border border-gray-100 hover:border-peacock hover:shadow-md hover:shadow-teal-600/5 transition-all group bg-white"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="p-3 bg-teal-50 text-teal-600 rounded-xl group-hover:bg-teal-600 group-hover:text-white transition-all shadow-sm">
+                    <div className="p-3 bg-peacock/10 text-peacock rounded-xl group-hover:bg-ink group-hover:text-white transition-all shadow-sm">
                       <IconComp className="h-5 w-5" />
                     </div>
                     <div>
@@ -253,7 +253,7 @@ export default function AdminConfiguratorCategories() {
                   <div className="flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button
                       onClick={() => handleEdit(category)}
-                      className="p-2 text-teal-600 hover:bg-teal-50 rounded-lg transition-colors border border-transparent hover:border-teal-100"
+                      className="p-2 text-peacock hover:bg-peacock/10 rounded-lg transition-colors border border-transparent hover:border-peacock/30"
                       title="Edit Category"
                     >
                       <Edit2 size={14} />

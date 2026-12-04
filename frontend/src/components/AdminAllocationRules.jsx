@@ -379,7 +379,7 @@ export default function AdminAllocationRules() {
   if (loading) {
     return (
       <div className="flex justify-center items-center py-24">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-peacock"></div>
       </div>
     );
   }
@@ -390,7 +390,7 @@ export default function AdminAllocationRules() {
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
         <div>
           <h1 className="text-xl font-extrabold text-gray-900 tracking-tight flex items-center gap-2">
-            <Sliders className="h-6 w-6 text-indigo-600" />
+            <Sliders className="h-6 w-6 text-peacock" />
             Hotel & Transport Allocation Rules
           </h1>
           <p className="text-xs text-gray-400 font-semibold mt-1">
@@ -400,7 +400,7 @@ export default function AdminAllocationRules() {
         {!showForm && (
           <button 
             onClick={handleCreateNew}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-4 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-sm self-start sm:self-center"
+            className="bg-ink hover:bg-ink-soft text-white font-bold py-2.5 px-4 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-sm self-start sm:self-center"
           >
             <Plus size={18} />
             Create New Rule
@@ -437,7 +437,7 @@ export default function AdminAllocationRules() {
                   name="ruleCode"
                   required
                   placeholder="e.g. RULE-001"
-                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all font-semibold uppercase"
+                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all font-semibold uppercase"
                   value={formData.ruleCode}
                   onChange={(e) => setFormData(prev => ({ ...prev, ruleCode: e.target.value.toUpperCase() }))}
                   disabled={!!editingId}
@@ -450,7 +450,7 @@ export default function AdminAllocationRules() {
                   name="title"
                   required
                   placeholder="e.g. Standard Kerala Premium Allocation"
-                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all font-semibold"
+                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all font-semibold"
                   value={formData.title}
                   onChange={handleFormChange}
                 />
@@ -461,7 +461,7 @@ export default function AdminAllocationRules() {
                   type="text" 
                   name="description"
                   placeholder="Describe the target hotels standard or season rates..."
-                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm font-medium"
+                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all text-sm font-medium"
                   value={formData.description}
                   onChange={handleFormChange}
                 />
@@ -470,7 +470,7 @@ export default function AdminAllocationRules() {
                 <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Status</label>
                 <select 
                   name="status"
-                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all font-bold text-sm"
+                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all font-bold text-sm"
                   value={formData.status}
                   onChange={handleFormChange}
                 >
@@ -483,7 +483,7 @@ export default function AdminAllocationRules() {
                 <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Package Type (GIT vs FIT)</label>
                 <select 
                   name="packageType"
-                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all font-bold text-sm"
+                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all font-bold text-sm"
                   value={formData.packageType || 'FIT'}
                   onChange={handleFormChange}
                 >
@@ -496,7 +496,7 @@ export default function AdminAllocationRules() {
                 <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Meal Plan</label>
                 <select 
                   name="mealPlan"
-                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all font-bold text-sm"
+                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all font-bold text-sm"
                   value={formData.mealPlan || 'CP'}
                   onChange={handleFormChange}
                 >
@@ -510,7 +510,7 @@ export default function AdminAllocationRules() {
                 <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Include Sightseeing Upfront</label>
                 <select 
                   name="includeSightseeing"
-                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all font-bold text-sm"
+                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all font-bold text-sm"
                   value={formData.includeSightseeing === false ? 'false' : 'true'}
                   onChange={(e) => setFormData(prev => ({ ...prev, includeSightseeing: e.target.value === 'true' }))}
                 >
@@ -522,7 +522,7 @@ export default function AdminAllocationRules() {
 
             {/* Row 2: Hotel Rates Configuration */}
             <div className="border-t border-gray-100 pt-6">
-              <h3 className="text-sm font-bold text-indigo-600 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <h3 className="text-sm font-bold text-peacock uppercase tracking-wider mb-4 flex items-center gap-2">
                 <Info size={16} /> Hotel Pricing & Sightseeing Rates
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6">
@@ -535,7 +535,7 @@ export default function AdminAllocationRules() {
                       name="baseRoomRate"
                       required
                       min="0"
-                      className="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-bold"
+                      className="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock font-bold"
                       value={formData.baseRoomRate}
                       onChange={handleNumberChange}
                     />
@@ -550,7 +550,7 @@ export default function AdminAllocationRules() {
                       name="extraAdultRate"
                       required
                       min="0"
-                      className="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-bold"
+                      className="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock font-bold"
                       value={formData.extraAdultRate}
                       onChange={handleNumberChange}
                     />
@@ -565,7 +565,7 @@ export default function AdminAllocationRules() {
                       name="cwbRate"
                       required
                       min="0"
-                      className="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-bold"
+                      className="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock font-bold"
                       value={formData.cwbRate}
                       onChange={handleNumberChange}
                     />
@@ -580,7 +580,7 @@ export default function AdminAllocationRules() {
                       name="cnbRate"
                       required
                       min="0"
-                      className="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-bold"
+                      className="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock font-bold"
                       value={formData.cnbRate}
                       onChange={handleNumberChange}
                     />
@@ -595,7 +595,7 @@ export default function AdminAllocationRules() {
                       name="sightseeingTicketPrice"
                       required
                       min="0"
-                      className="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-bold"
+                      className="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock font-bold"
                       value={formData.sightseeingTicketPrice}
                       onChange={handleNumberChange}
                     />
@@ -607,13 +607,13 @@ export default function AdminAllocationRules() {
             {/* Row 3: Vehicle Rates Matrix */}
             <div className="border-t border-gray-100 pt-6">
               <div className="flex justify-between items-center mb-4">
-                <h3 className="text-sm font-bold text-indigo-600 uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-sm font-bold text-peacock uppercase tracking-wider flex items-center gap-2">
                   <Car size={16} /> Vehicle Rates Matrix
                 </h3>
                 <button 
                   type="button" 
                   onClick={addVehicleRow}
-                  className="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold py-1.5 px-3 rounded-lg border border-indigo-100 flex items-center gap-1 transition-all"
+                  className="text-xs bg-peacock/5 hover:bg-peacock/10 text-peacock font-bold py-1.5 px-3 rounded-lg border border-peacock/20 flex items-center gap-1 transition-all"
                 >
                   <Plus size={14} /> Add Vehicle Row
                 </button>
@@ -719,14 +719,14 @@ export default function AdminAllocationRules() {
 
             {/* Row 3.5: Custom Activity Add-ons */}
             <div className="border-t border-gray-100 pt-6">
-              <h3 className="text-sm font-bold text-indigo-600 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <h3 className="text-sm font-bold text-peacock uppercase tracking-wider mb-4 flex items-center gap-2">
                 <Sliders size={16} /> Custom Activity Add-ons
               </h3>
 
               {/* Sub-form to add/edit single Option */}
               <div className="bg-gray-50/50 p-4 rounded-xl border border-gray-150 space-y-4 shadow-sm mb-4">
                 <h4 className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
-                  <Plus size={14} className="text-indigo-600" />
+                  <Plus size={14} className="text-peacock" />
                   {editingOptionIndex !== null ? 'Edit Custom Option' : 'Add Custom Option'}
                 </h4>
                 
@@ -801,9 +801,9 @@ export default function AdminAllocationRules() {
                 </div>
 
                 {optionData.basePrice !== '' && (
-                  <div className="p-3 bg-indigo-50 border border-indigo-100 rounded-lg flex justify-between items-center text-xs">
+                  <div className="p-3 bg-peacock/5 border border-peacock/20 rounded-lg flex justify-between items-center text-xs">
                     <span className="text-gray-500 font-medium">Final Option Price (with markup):</span>
-                    <span className="font-extrabold text-indigo-700">₹{formatCurrency(optionData.price)} INR</span>
+                    <span className="font-extrabold text-peacock">₹{formatCurrency(optionData.price)} INR</span>
                   </div>
                 )}
 
@@ -829,7 +829,7 @@ export default function AdminAllocationRules() {
                   <button
                     type="button"
                     onClick={handleAddCustomActivity}
-                    className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-md shadow-indigo-600/10 hover:shadow-lg"
+                    className="px-4 py-1.5 bg-ink hover:bg-ink-soft text-white text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-md shadow-indigo-600/10 hover:shadow-lg"
                   >
                     {editingOptionIndex !== null ? 'Update Option' : 'Add Option'}
                   </button>
@@ -839,7 +839,7 @@ export default function AdminAllocationRules() {
               {/* List of custom activities */}
               {(!formData.customActivities || formData.customActivities.length === 0) ? (
                 <div className="p-6 bg-white rounded-xl border border-dashed border-gray-200 text-center flex flex-col items-center justify-center gap-2">
-                  <AlertCircle className="h-8 w-8 text-gray-300 animate-pulse" />
+                  <AlertCircle className="h-8 w-8 text-gray-300" />
                   <p className="text-xs font-bold text-gray-500">No custom activity add-ons configured yet</p>
                   <p className="text-[10px] text-gray-400">Add categories, options, and pricing above to build your configuration.</p>
                 </div>
@@ -851,15 +851,15 @@ export default function AdminAllocationRules() {
                     return (
                       <div 
                         key={idx} 
-                        className="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-xl hover:border-indigo-300 transition-all shadow-sm group"
+                        className="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-xl hover:border-peacock/30 transition-all shadow-sm group"
                       >
                         <div className="flex items-center gap-3 min-w-0 flex-1">
-                          <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg shadow-sm">
+                          <div className="p-2 bg-peacock/5 text-peacock rounded-lg shadow-sm">
                             <IconComponent className="h-4 w-4" />
                           </div>
                           <div className="min-w-0 flex-1 pr-3">
                             <div className="flex items-center gap-2 mb-0.5">
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-peacock bg-peacock/5 px-2 py-0.5 rounded-md">
                                 {opt.categoryName}
                               </span>
                               <span className="text-[10px] font-semibold text-gray-500">
@@ -874,7 +874,7 @@ export default function AdminAllocationRules() {
 
                         <div className="flex items-center gap-3 shrink-0">
                           <div className="text-right">
-                            <span className="text-xs font-extrabold text-indigo-600 block">
+                            <span className="text-xs font-extrabold text-peacock block">
                               ₹{formatCurrency(opt.price)}
                             </span>
                             <span className="text-[9px] font-semibold text-gray-400">
@@ -886,7 +886,7 @@ export default function AdminAllocationRules() {
                             <button
                               type="button"
                               onClick={() => handleEditCustomActivity(idx)}
-                              className="p-1.5 text-blue-500 hover:bg-blue-50 rounded border border-transparent hover:border-blue-100 transition-colors"
+                              className="p-1.5 text-peacock hover:bg-peacock/10 rounded border border-transparent hover:border-line transition-colors"
                               title="Edit Option"
                             >
                               <Edit2 size={13} />
@@ -906,16 +906,16 @@ export default function AdminAllocationRules() {
                   })}
 
                   {/* Total Cost Summary */}
-                  <div className="p-3.5 bg-indigo-50/50 border border-indigo-100 rounded-xl flex items-center justify-between mt-3 shadow-inner">
+                  <div className="p-3.5 bg-peacock/5/50 border border-peacock/20 rounded-xl flex items-center justify-between mt-3 shadow-inner">
                     <div>
-                      <p className="text-[10px] font-extrabold text-indigo-600 uppercase tracking-widest">Total Configuration Pricing</p>
+                      <p className="text-[10px] font-extrabold text-peacock uppercase tracking-widest">Total Configuration Pricing</p>
                       <p className="text-xs text-gray-500 mt-0.5">Sum of all individual items</p>
                     </div>
                     <div className="text-right">
-                      <span className="text-lg font-black text-indigo-800 flex items-center gap-0.5 justify-end">
+                      <span className="text-lg font-black text-ink flex items-center gap-0.5 justify-end">
                         ₹{formatCurrency(formData.customActivities.reduce((sum, opt) => sum + opt.price, 0))}
                       </span>
-                      <span className="text-[9px] font-bold text-indigo-600 uppercase tracking-wider">INR</span>
+                      <span className="text-[9px] font-bold text-peacock uppercase tracking-wider">INR</span>
                     </div>
                   </div>
                 </div>
@@ -926,7 +926,7 @@ export default function AdminAllocationRules() {
             <div className="border-t border-gray-100 pt-6">
               <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mb-4">
                 <div>
-                  <h3 className="text-sm font-bold text-indigo-600 uppercase tracking-wider flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-peacock uppercase tracking-wider flex items-center gap-2">
                     <Package size={16} /> Map to Packages ({formData.mappedPackageIds.length} Mapped)
                   </h3>
                   <p className="text-xs text-gray-400 mt-0.5">Select package IDs that should inherit this hotel and vehicle rate configuration sheet.</p>
@@ -977,15 +977,15 @@ export default function AdminAllocationRules() {
                           onClick={() => togglePackageSelection(pkg.id)}
                           className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer select-none transition-all ${
                             isSelected 
-                              ? 'border-indigo-500 bg-indigo-50/30' 
+                              ? 'border-peacock bg-peacock/5/30' 
                               : 'border-gray-200 bg-white hover:border-gray-300'
                           }`}
                         >
-                          <div className="text-indigo-600 shrink-0 mt-0.5">
+                          <div className="text-peacock shrink-0 mt-0.5">
                             {isSelected ? <CheckSquare size={16} /> : <Square size={16} className="text-gray-300" />}
                           </div>
                           <div className="min-w-0">
-                            <span className="text-[10px] font-black text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded mr-2 uppercase">
+                            <span className="text-[10px] font-black text-peacock bg-peacock/5 px-2 py-0.5 rounded mr-2 uppercase">
                               {pkg.packageCode || 'CODE'}
                             </span>
                             <span className="text-xs font-bold text-gray-700 truncate block mt-1">
@@ -1015,7 +1015,7 @@ export default function AdminAllocationRules() {
             <button 
               type="submit"
               disabled={saving}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-6 text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 disabled:opacity-50"
+              className="bg-ink hover:bg-ink-soft text-white font-bold py-2.5 px-6 text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 disabled:opacity-50"
             >
               {saving ? (
                 <>
@@ -1040,7 +1040,7 @@ export default function AdminAllocationRules() {
             <input 
               type="text" 
               placeholder="Search allocation rules by code, title, description..."
-              className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-100 rounded-2xl shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm font-semibold transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-100 rounded-2xl shadow-sm focus:ring-2 focus:ring-marigold focus:border-peacock text-sm font-semibold transition-all"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -1048,12 +1048,12 @@ export default function AdminAllocationRules() {
 
           {filteredRules.length === 0 ? (
             <div className="bg-white text-center py-16 rounded-2xl border border-gray-100 shadow-sm">
-              <Info size={40} className="mx-auto text-indigo-400 mb-3" />
+              <Info size={40} className="mx-auto text-peacock mb-3" />
               <h3 className="text-base font-bold text-gray-900 mb-1">No Allocation Rules Found</h3>
               <p className="text-xs text-gray-400 font-semibold mb-4">Get started by creating a new hotel and vehicle allocation pricing rule sheet.</p>
               <button 
                 onClick={handleCreateNew}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-xl text-xs shadow-md transition-all"
+                className="bg-ink hover:bg-ink-soft text-white font-bold py-2 px-4 rounded-xl text-xs shadow-md transition-all"
               >
                 Create First Rule
               </button>
@@ -1061,13 +1061,13 @@ export default function AdminAllocationRules() {
           ) : (
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
               {filteredRules.map(rule => (
-                <div key={rule.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all p-5 flex flex-col justify-between gap-4">
+                <div key={rule.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-peacock/30 transition-all p-5 flex flex-col justify-between gap-4">
                   <div>
                     {/* Header */}
                     <div className="flex justify-between items-start gap-2">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                          <span className="text-[10px] font-black text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded uppercase">
+                          <span className="text-[10px] font-black text-peacock bg-peacock/5 px-2 py-0.5 rounded uppercase">
                             {rule.ruleCode}
                           </span>
                           <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
@@ -1075,14 +1075,14 @@ export default function AdminAllocationRules() {
                           }`}>
                             {rule.status}
                           </span>
-                          <span className="text-[10px] font-black bg-purple-50 text-purple-700 px-2 py-0.5 rounded uppercase">
+                          <span className="text-[10px] font-black bg-peacock/5 text-peacock px-2 py-0.5 rounded uppercase">
                             {rule.packageType || 'FIT'}
                           </span>
                           <span className="text-[10px] font-black bg-amber-50 text-amber-700 px-2 py-0.5 rounded uppercase">
                             {rule.mealPlan || 'CP'}
                           </span>
                           {rule.includeSightseeing !== false && (
-                            <span className="text-[10px] font-black bg-teal-50 text-teal-700 px-2 py-0.5 rounded uppercase">
+                            <span className="text-[10px] font-black bg-peacock/10 text-peacock px-2 py-0.5 rounded uppercase">
                               Sightseeing Inc.
                             </span>
                           )}
@@ -1102,7 +1102,7 @@ export default function AdminAllocationRules() {
                       <div className="flex gap-1.5">
                         <button 
                           onClick={() => handleEdit(rule)}
-                          className="p-2 hover:bg-blue-50 text-blue-600 rounded-lg transition-all"
+                          className="p-2 hover:bg-peacock/10 text-peacock rounded-lg transition-all"
                           title="Edit Rule"
                         >
                           <Edit2 size={15} />
@@ -1146,7 +1146,7 @@ export default function AdminAllocationRules() {
                             key={i} 
                             className="bg-gray-100 border border-gray-150 text-gray-600 px-2 py-0.5 rounded text-[10px] font-semibold flex items-center gap-1.5 shadow-sm"
                           >
-                            <Car size={10} className="text-indigo-500 shrink-0" />
+                            <Car size={10} className="text-peacock shrink-0" />
                             {v.vehicleName} (Max {v.maxPax}): ₹{formatCurrency(v.dailyRate)}/d
                           </span>
                         ))}
@@ -1164,9 +1164,9 @@ export default function AdminAllocationRules() {
                           {rule.customActivities.map((act, i) => (
                             <span 
                               key={i} 
-                              className="bg-indigo-50/50 border border-indigo-100 text-indigo-700 px-2 py-0.5 rounded text-[10px] font-semibold flex items-center gap-1.5 shadow-sm"
+                              className="bg-peacock/5/50 border border-peacock/20 text-peacock px-2 py-0.5 rounded text-[10px] font-semibold flex items-center gap-1.5 shadow-sm"
                             >
-                              <Sliders size={10} className="text-indigo-500 shrink-0" />
+                              <Sliders size={10} className="text-peacock shrink-0" />
                               {act.optionName} ({act.categoryName}): ₹{formatCurrency(act.price)}
                             </span>
                           ))}

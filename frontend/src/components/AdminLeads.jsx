@@ -6,9 +6,9 @@ import { formatCurrency } from '../utils/formatUtils';
 import { LeadsSkeleton } from './SkeletonLoader';
 
 const BUCKETS = [
-  { id: 'NEW', label: 'New', color: 'bg-blue-100 border-blue-300 text-blue-800' },
+  { id: 'NEW', label: 'New', color: 'bg-peacock/10 border-peacock/30 text-ink' },
   { id: 'CONTACTED', label: 'Contacted', color: 'bg-yellow-100 border-yellow-300 text-yellow-800' },
-  { id: 'PROPOSAL_SENT', label: 'Proposal Sent', color: 'bg-purple-100 border-purple-300 text-purple-800' },
+  { id: 'PROPOSAL_SENT', label: 'Proposal Sent', color: 'bg-peacock/10 border-peacock/30 text-ink' },
   { id: 'NEGOTIATION', label: 'Negotiation', color: 'bg-orange-100 border-orange-300 text-orange-800' },
   { id: 'CONVERTED', label: 'Converted', color: 'bg-green-100 border-green-300 text-green-800' },
   { id: 'CLOSED_LOST', label: 'Closed (Lost)', color: 'bg-gray-100 border-gray-300 text-gray-800' },
@@ -255,7 +255,7 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
     <div className="w-full">
       <div className="flex items-center justify-between mb-6 border-b pb-4">
         <h2 className="text-2xl font-bold text-gray-900 flex items-center">
-          <DollarSign className="mr-2 text-blue-600" /> Leads CRM
+          <DollarSign className="mr-2 text-peacock" /> Leads CRM
         </h2>
         <div className="text-sm text-gray-500 font-semibold">Total Leads: {leads.length}</div>
       </div>
@@ -282,11 +282,11 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                     draggable
                     onDragStart={(e) => handleDragStart(e, lead)}
                     onClick={() => handleOpenLead(lead)}
-                    className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm hover:shadow-md cursor-pointer transition-all hover:border-blue-300 relative"
+                    className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm hover:shadow-md cursor-pointer transition-all hover:border-peacock/30 relative"
                   >
                     <div className="flex justify-between items-start mb-2 border-b border-gray-100 pb-2">
                       <span className="text-[10px] font-bold bg-gray-100 text-gray-600 px-2 py-0.5 rounded uppercase tracking-wider">{lead.leadIdentifier || 'LEAD'}</span>
-                      <div className="flex items-center text-[10px] bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded font-bold" title="Emails Sent">
+                      <div className="flex items-center text-[10px] bg-peacock/10 text-peacock px-1.5 py-0.5 rounded font-bold" title="Emails Sent">
                         <Mail size={10} className="mr-1"/> {lead.mailSentCount || 1}
                       </div>
                     </div>
@@ -323,7 +323,7 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
             <p className="text-sm text-gray-600 mb-6">Are you sure you want to move <strong>{confirmMove.lead.firstName} {confirmMove.lead.lastName}</strong> to <strong>{BUCKETS.find(b=>b.id===confirmMove.targetStatus)?.label}</strong>?</p>
             <div className="flex justify-center gap-3">
               <button onClick={() => setConfirmMove(null)} className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-medium hover:bg-gray-200 transition-colors">Cancel</button>
-              <button onClick={confirmDragDrop} className="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors">Confirm Move</button>
+              <button onClick={confirmDragDrop} className="px-4 py-2 bg-ink text-white rounded-lg font-medium hover:bg-ink-soft transition-colors">Confirm Move</button>
             </div>
           </div>
         </div>
@@ -336,7 +336,7 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
             <div className="px-6 py-4 border-b flex justify-between items-center bg-gray-50 shrink-0">
               <div className="flex items-center gap-3">
                 <h3 className="text-xl font-bold text-gray-900">Lead Details</h3>
-                <span className="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">{selectedLead.leadIdentifier || 'LEAD'}</span>
+                <span className="bg-peacock/10 text-ink text-xs font-bold px-2 py-1 rounded">{selectedLead.leadIdentifier || 'LEAD'}</span>
               </div>
               <button onClick={() => setSelectedLead(null)} className="text-gray-400 hover:text-gray-600 transition-colors">
                 <X size={24} />
@@ -350,7 +350,7 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                   <div className="flex justify-between items-center mb-3">
                     <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Customer Information</h4>
                     {!isEditingDetails ? (
-                      <button onClick={() => setIsEditingDetails(true)} className="text-xs text-blue-600 hover:underline flex items-center"><Edit3 size={12} className="mr-1"/> Edit</button>
+                      <button onClick={() => setIsEditingDetails(true)} className="text-xs text-peacock hover:underline flex items-center"><Edit3 size={12} className="mr-1"/> Edit</button>
                     ) : (
                       <button onClick={() => setIsEditingDetails(false)} className="text-xs text-gray-500 hover:underline">Cancel</button>
                     )}
@@ -360,8 +360,8 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                     {!isEditingDetails ? (
                       <div className="space-y-3">
                         <div className="flex items-start gap-2"><div className="font-semibold w-20 shrink-0 text-gray-500">Name:</div> <div className="font-bold text-gray-800">{selectedLead.firstName} {selectedLead.lastName}</div></div>
-                        <div className="flex items-start gap-2"><div className="font-semibold w-20 shrink-0 text-gray-500">Email:</div> <a href={`mailto:${selectedLead.email}`} className="text-blue-600 hover:underline break-all">{selectedLead.email}</a></div>
-                        <div className="flex items-start gap-2"><div className="font-semibold w-20 shrink-0 text-gray-500">Phone:</div> <a href={`tel:${selectedLead.phone}`} className="text-blue-600 hover:underline">{selectedLead.phone}</a></div>
+                        <div className="flex items-start gap-2"><div className="font-semibold w-20 shrink-0 text-gray-500">Email:</div> <a href={`mailto:${selectedLead.email}`} className="text-peacock hover:underline break-all">{selectedLead.email}</a></div>
+                        <div className="flex items-start gap-2"><div className="font-semibold w-20 shrink-0 text-gray-500">Phone:</div> <a href={`tel:${selectedLead.phone}`} className="text-peacock hover:underline">{selectedLead.phone}</a></div>
                         <div className="flex items-start gap-2"><div className="font-semibold w-20 shrink-0 text-gray-500">Location:</div> <div className="font-medium text-gray-800">{selectedLead.location}</div></div>
                       </div>
                     ) : (
@@ -373,7 +373,7 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                         <input type="email" value={editDetails.email} onChange={e=>setEditDetails({...editDetails, email: e.target.value})} className="w-full px-2 py-1 border rounded text-sm" placeholder="Email" />
                         <input type="text" value={editDetails.phone} onChange={e=>setEditDetails({...editDetails, phone: e.target.value})} className="w-full px-2 py-1 border rounded text-sm" placeholder="Phone" />
                         <input type="text" value={editDetails.location} onChange={e=>setEditDetails({...editDetails, location: e.target.value})} className="w-full px-2 py-1 border rounded text-sm" placeholder="Location" />
-                        <button onClick={handleSaveDetails} className="w-full bg-blue-600 text-white font-bold py-1.5 rounded text-sm hover:bg-blue-700">Save Details</button>
+                        <button onClick={handleSaveDetails} className="w-full bg-ink text-white font-bold py-1.5 rounded text-sm hover:bg-ink-soft">Save Details</button>
                       </div>
                     )}
 
@@ -419,11 +419,11 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
 
                 <div>
                   <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Package Information</h4>
-                  <div className="bg-blue-50 rounded-xl p-4 space-y-3 text-sm text-blue-900 border border-blue-100 shadow-sm">
+                  <div className="bg-peacock/10 rounded-xl p-4 space-y-3 text-sm text-ink border border-line shadow-sm">
                     <div className="font-bold text-base mb-1">{selectedLead.packageTitle} </div>
-                    <div className="text-xs font-bold text-blue-700 mb-2">Code: {selectedLead.packageCode}</div>
-                    <div className="flex justify-between items-center pt-2 border-t border-blue-200/50">
-                      <span className="font-semibold text-blue-800">Final Price:</span>
+                    <div className="text-xs font-bold text-peacock mb-2">Code: {selectedLead.packageCode}</div>
+                    <div className="flex justify-between items-center pt-2 border-t border-peacock/30/50">
+                      <span className="font-semibold text-ink">Final Price:</span>
                       <span className="font-bold text-base">{formatCurrency(selectedLead.finalPrice)} INR</span>
                     </div>
                   </div>
@@ -433,15 +433,15 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                 {selectedLead.status !== 'NEW' && (
                   <div>
                     <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Send Email Package</h4>
-                    <div className="bg-purple-50 rounded-xl p-4 space-y-3 border border-purple-100 shadow-sm">
-                      <p className="text-xs text-purple-800 font-medium">Send another itinerary directly to this lead. It will increment the mail count.</p>
+                    <div className="bg-peacock/5 rounded-xl p-4 space-y-3 border border-peacock/20 shadow-sm">
+                      <p className="text-xs text-ink font-medium">Send another itinerary directly to this lead. It will increment the mail count.</p>
                       
                       {/* Searchable Dropdown */}
                       <div className="searchable-package-dropdown relative">
                         <div className="relative">
                           <input 
                             type="text"
-                            className="w-full px-3 py-2 border border-purple-200 rounded text-sm focus:ring-2 focus:ring-purple-500 bg-white pr-8 font-semibold"
+                            className="w-full px-3 py-2 border border-peacock/30 rounded text-sm focus:ring-2 focus:ring-marigold bg-white pr-8 font-semibold"
                             placeholder="Search package code or title..."
                             value={packageSearchQuery}
                             onChange={(e) => {
@@ -450,17 +450,17 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                             }}
                             onFocus={() => setShowPackageDropdown(true)}
                           />
-                          <Search size={14} className="absolute right-2.5 top-3 text-purple-400 pointer-events-none" />
+                          <Search size={14} className="absolute right-2.5 top-3 text-peacock pointer-events-none" />
                         </div>
                         
                         {showPackageDropdown && (
-                           <div className="absolute z-50 w-full mt-1 bg-white border border-purple-100 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                           <div className="absolute z-50 w-full mt-1 bg-white border border-peacock/20 rounded-lg shadow-lg max-h-60 overflow-y-auto">
                             {filteredPackages.length > 0 ? (
                               filteredPackages.map(pkg => (
                                 <button
                                   key={pkg.id}
                                   type="button"
-                                  className="w-full text-left px-3 py-2 text-xs hover:bg-purple-50 text-gray-700 flex justify-between items-center border-b border-gray-50 last:border-0"
+                                  className="w-full text-left px-3 py-2 text-xs hover:bg-peacock/5 text-gray-700 flex justify-between items-center border-b border-gray-50 last:border-0"
                                   onClick={() => {
                                     setSelectedPackageId(pkg.id);
                                     setPackageSearchQuery(`[${pkg.packageCode}] ${pkg.title}`);
@@ -468,7 +468,7 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                                   }}
                                 >
                                   <span className="font-semibold truncate mr-2">{pkg.title}</span>
-                                  <span className="text-[9px] text-purple-600 bg-purple-50 px-1.5 py-0.5 rounded font-black shrink-0">{pkg.packageCode}</span>
+                                  <span className="text-[9px] text-peacock bg-peacock/5 px-1.5 py-0.5 rounded font-black shrink-0">{pkg.packageCode}</span>
                                 </button>
                               ))
                             ) : (
@@ -483,18 +483,18 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                         const pkg = allAvailablePackages.find(p => p.id === selectedPackageId);
                         if (!pkg) return null;
                         return (
-                          <div className="bg-white border border-purple-100 rounded-xl p-3 space-y-2 shadow-sm text-xs mt-2 relative animate-in fade-in zoom-in-95 duration-200">
+                          <div className="bg-white border border-peacock/20 rounded-xl p-3 space-y-2 shadow-sm text-xs mt-2 relative animate-in fade-in zoom-in-95 duration-200">
                             <div className="flex justify-between items-start">
                               <h5 className="font-bold text-gray-900 pr-4">{pkg.title}</h5>
-                              <span className="bg-purple-100 text-purple-800 text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0">{pkg.packageCode}</span>
+                              <span className="bg-peacock/10 text-ink text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0">{pkg.packageCode}</span>
                             </div>
-                            <div className="grid grid-cols-2 gap-1 text-[10px] text-gray-600 border-t border-purple-50 pt-2 font-medium">
+                            <div className="grid grid-cols-2 gap-1 text-[10px] text-gray-600 border-t border-peacock/30 pt-2 font-medium">
                               <div><span className="font-bold text-gray-400">Dest:</span> {pkg.destination || 'N/A'}</div>
                               <div><span className="font-bold text-gray-400">Duration:</span> {pkg.duration?.days ? `${pkg.duration.days}D / ${pkg.duration.nights}N` : 'Custom'}</div>
                             </div>
-                            <div className="flex justify-between items-center border-t border-purple-50 pt-1.5 text-[10px]">
+                            <div className="flex justify-between items-center border-t border-peacock/30 pt-1.5 text-[10px]">
                               <span className="font-bold text-gray-500">Final Price:</span>
-                              <span className="font-black text-purple-700 text-[11px]">{formatCurrency(pkg.pricing?.finalPrice || 0)} INR</span>
+                              <span className="font-black text-peacock text-[11px]">{formatCurrency(pkg.pricing?.finalPrice || 0)} INR</span>
                             </div>
                           </div>
                         );
@@ -503,7 +503,7 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                       <button 
                         onClick={handleSendEmail}
                         disabled={sendingEmail || !selectedPackageId}
-                        className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-purple-300 text-white font-bold py-2 rounded transition-colors flex justify-center items-center gap-2 text-sm shadow-sm"
+                        className="w-full bg-peacock hover:brightness-110 disabled:bg-peacock/10 text-white font-bold py-2 rounded transition-colors flex justify-center items-center gap-2 text-sm shadow-sm"
                       >
                         {sendingEmail ? 'Sending...' : <><Send size={14} /> Send Email</>}
                       </button>
@@ -517,7 +517,7 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                 <div className="shrink-0">
                   <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Status Management</h4>
                   <select 
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 font-bold shadow-sm bg-white"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-marigold font-bold shadow-sm bg-white"
                     value={selectedLead.status || 'NEW'}
                     onChange={(e) => updateLead(selectedLead.id, { ...selectedLead, status: e.target.value })}
                   >
@@ -536,8 +536,8 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                     {/* Activity Type Buttons */}
                     <div className="grid grid-cols-4 gap-1.5">
                       {[
-                        { type: 'Call', icon: Phone, color: 'hover:bg-blue-50 hover:text-blue-600 border-blue-100 text-blue-700 bg-blue-50/30' },
-                        { type: 'Email', icon: Mail, color: 'hover:bg-purple-50 hover:text-purple-600 border-purple-100 text-purple-700 bg-purple-50/30' },
+                        { type: 'Call', icon: Phone, color: 'hover:bg-peacock/10 hover:text-peacock border-line text-peacock bg-peacock/10/30' },
+                        { type: 'Email', icon: Mail, color: 'hover:bg-peacock/5 hover:text-peacock border-peacock/20 text-peacock bg-peacock/5/30' },
                         { type: 'Note', icon: MessageSquare, color: 'hover:bg-green-50 hover:text-green-600 border-green-100 text-green-700 bg-green-50/30' },
                         { type: 'Meeting', icon: Calendar, color: 'hover:bg-orange-50 hover:text-orange-600 border-orange-100 text-orange-700 bg-orange-50/30' }
                       ].map(item => {
@@ -565,13 +565,13 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                       value={newActivityContent}
                       onChange={e => setNewActivityContent(e.target.value)}
                       placeholder={`Enter details of the ${newActivityType.toLowerCase()}...`}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs h-20 resize-none focus:ring-2 focus:ring-blue-500 bg-white font-medium"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs h-20 resize-none focus:ring-2 focus:ring-marigold bg-white font-medium"
                     />
 
                     <button
                       onClick={handleCreateActivity}
                       disabled={savingActivity || !newActivityContent.trim()}
-                      className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white text-xs font-bold py-2 rounded-lg transition-colors flex justify-center items-center gap-1.5 shadow-sm"
+                      className="w-full bg-ink hover:bg-ink-soft disabled:bg-peacock/10 text-white text-xs font-bold py-2 rounded-lg transition-colors flex justify-center items-center gap-1.5 shadow-sm"
                     >
                       <Plus size={14} /> Log {newActivityType}
                     </button>
@@ -588,14 +588,14 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                           <div
                             key={act.activityId}
                             onClick={() => setSelectedActivity(act)}
-                            className="bg-white p-3 rounded-lg border border-gray-200 shadow-sm hover:border-blue-300 hover:shadow transition-all cursor-pointer flex items-start gap-2.5 relative group"
+                            className="bg-white p-3 rounded-lg border border-gray-200 shadow-sm hover:border-peacock/30 hover:shadow transition-all cursor-pointer flex items-start gap-2.5 relative group"
                           >
                             <div className="p-1.5 rounded-lg bg-gray-50 text-gray-600 shrink-0 mt-0.5 border border-gray-100">
                               <Icon size={14} />
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex justify-between items-center mb-1">
-                                <span className="text-[10px] font-black text-blue-600">{act.activityId}</span>
+                                <span className="text-[10px] font-black text-peacock">{act.activityId}</span>
                                 <span className="text-[9px] text-gray-400 font-semibold">{new Date(act.timestamp).toLocaleDateString()} {new Date(act.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
                               </div>
                               <div className="text-xs font-bold text-gray-800 mb-0.5">{act.type} Logged</div>
@@ -620,7 +620,7 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
                       {selectedLead.auditLogs.slice().reverse().map((log, idx) => (
                         <div key={idx} className="relative">
                           {/* Timeline dot/icon */}
-                          <div className="absolute -left-[35px] top-1 flex items-center justify-center w-5 h-5 rounded-full border-2 border-white bg-blue-500 text-white shadow shrink-0 z-10">
+                          <div className="absolute -left-[35px] top-1 flex items-center justify-center w-5 h-5 rounded-full border-2 border-white bg-peacock/100 text-white shadow shrink-0 z-10">
                             <History size={10} />
                           </div>
                           {/* Card */}
@@ -653,7 +653,7 @@ const AdminLeads = ({ packages = [], customPackages = [] }) => {
             {/* Header */}
             <div className="px-5 py-4 border-b bg-gray-50 flex justify-between items-center">
               <div className="flex items-center gap-2">
-                <span className="bg-blue-100 text-blue-800 text-[10px] font-black px-2 py-0.5 rounded tracking-wide">{selectedActivity.activityId}</span>
+                <span className="bg-peacock/10 text-ink text-[10px] font-black px-2 py-0.5 rounded tracking-wide">{selectedActivity.activityId}</span>
                 <span className="text-sm font-bold text-gray-800">{selectedActivity.type} Activity Details</span>
               </div>
               <button onClick={() => setSelectedActivity(null)} className="text-gray-400 hover:text-gray-600 transition-colors">

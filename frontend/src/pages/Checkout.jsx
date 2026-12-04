@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Train, Plane, Hotel, Car, Check, ShieldCheck, Loader2 } from 'lucide-react';
 import MainLayout from '../components/MainLayout';
+import { formatCurrency } from '../utils/formatUtils';
 import { createTrip, addLeg, bookLeg, createPaymentOrder, getPaymentStatus } from '../services/api';
 
 const LEG_TYPES = ['RAIL', 'FLIGHT', 'HOTEL', 'CAB'];
+const LEG_ICON = { RAIL: Train, FLIGHT: Plane, HOTEL: Hotel, CAB: Car };
+
+const btnPrimary = 'w-full inline-flex justify-center items-center rounded-full bg-ink text-paper px-4 py-2.5 text-sm font-medium transition-colors hover:bg-ink-soft disabled:opacity-60';
 
 const decodeJwtPayload = (token) => {
   try {
@@ -159,109 +164,119 @@ const Checkout = () => {
     }
   };
 
+  const rupees = formatCurrency(Number(pricePaise || 0) / 100);
+  const steps = [
+    { key: STEP.BUILD, label: 'Choose' },
+    { key: STEP.CONTACT, label: 'Details' },
+    { key: STEP.CONFIRMED, label: 'Confirmed' },
+  ];
+  const activeIndex = step === STEP.CONFIRMED ? 2 : step === STEP.BUILD ? 0 : 1;
+
   return (
     <MainLayout>
-      <div className="max-w-lg mx-auto py-12 px-4">
-        <h1 className="text-2xl font-bold text-gray-900 mb-6">Book a leg</h1>
+      <div className="max-w-xl mx-auto py-12 px-4 sm:px-6">
+        <h1 className="font-display text-3xl font-medium text-ink mb-1">Book your leg</h1>
+        <p className="text-muted mb-8">Pay securely via Razorpay. We confirm only once the payment clears.</p>
+
+        {/* Stepper */}
+        <div className="flex items-center mb-8">
+          {steps.map((s, i) => (
+            <React.Fragment key={s.key}>
+              <div className="flex items-center gap-2">
+                <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-medium ${i <= activeIndex ? 'bg-ink text-paper' : 'bg-line text-muted'}`}>
+                  {i < activeIndex ? <Check className="h-4 w-4" /> : i + 1}
+                </span>
+                <span className={`text-sm ${i <= activeIndex ? 'text-ink font-medium' : 'text-muted'}`}>{s.label}</span>
+              </div>
+              {i < steps.length - 1 && <span className={`flex-1 mx-3 h-px ${i < activeIndex ? 'bg-ink' : 'bg-line'}`} />}
+            </React.Fragment>
+          ))}
+        </div>
 
         {error && (
-          <div className="mb-4 bg-red-50 border-l-4 border-red-400 p-4">
-            <p className="text-sm text-red-700">{error}</p>
-          </div>
+          <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
         )}
 
-        {step === STEP.BUILD && (
-          <form className="space-y-4" onSubmit={handleBuildLeg}>
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Type</label>
-              <select
-                value={legType}
-                onChange={(e) => setLegType(e.target.value)}
-                className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-              >
-                {LEG_TYPES.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
+        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+          {step === STEP.BUILD && (
+            <form className="space-y-6" onSubmit={handleBuildLeg}>
+              <div>
+                <label className="block text-sm font-medium text-ink mb-2">What are you booking?</label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {LEG_TYPES.map((t) => {
+                    const Icon = LEG_ICON[t];
+                    const active = legType === t;
+                    return (
+                      <button
+                        type="button"
+                        key={t}
+                        onClick={() => setLegType(t)}
+                        className={`flex flex-col items-center gap-1.5 rounded-xl border px-3 py-3 text-sm transition-colors ${active ? 'border-ink bg-ink/5 text-ink font-medium' : 'border-line text-muted hover:border-ink/40'}`}
+                      >
+                        <Icon className={`h-5 w-5 ${active ? 'text-marigold' : ''}`} />
+                        {t.charAt(0) + t.slice(1).toLowerCase()}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-ink mb-1.5">Amount (in paise)</label>
+                <input type="number" required min="1" value={pricePaise} onChange={(e) => setPricePaise(e.target.value)} className="block w-full px-3.5 py-2.5 rounded-lg bg-surface text-ink sm:text-sm" />
+                <p className="mt-1.5 text-sm text-muted">That&rsquo;s <span className="font-medium text-ink">&#8377;{rupees}</span> — the full, all-in price.</p>
+              </div>
+              <button type="submit" className={btnPrimary}>Continue to details</button>
+            </form>
+          )}
+
+          {step === STEP.CONTACT && (
+            <form className="space-y-6" onSubmit={handleContactSubmit}>
+              <div className="flex items-center justify-between rounded-xl bg-paper px-4 py-3">
+                <span className="text-sm text-muted">{legType.charAt(0) + legType.slice(1).toLowerCase()} booking</span>
+                <span className="font-display text-xl font-medium text-ink">&#8377;{rupees}</span>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-ink mb-1.5">Email</label>
+                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="block w-full px-3.5 py-2.5 rounded-lg bg-surface text-ink sm:text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-ink mb-1.5">Phone</label>
+                <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} className="block w-full px-3.5 py-2.5 rounded-lg bg-surface text-ink sm:text-sm" />
+              </div>
+              <button type="submit" className={btnPrimary}>Pay &#8377;{rupees}</button>
+              <p className="flex items-center justify-center gap-1.5 text-xs text-muted">
+                <ShieldCheck className="h-4 w-4 text-peacock" /> Secured by Razorpay. Your GST invoice follows by email.
+              </p>
+            </form>
+          )}
+
+          {step === STEP.PROCESSING && (
+            <div className="text-center py-10">
+              <Loader2 className="mx-auto h-8 w-8 text-marigold animate-spin motion-reduce:animate-none" />
+              <p className="mt-4 text-ink font-medium">Confirming your payment</p>
+              <p className="mt-1 text-sm text-muted">We wait for the bank to confirm — this is the real status, not just the popup.</p>
             </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Price (paise)</label>
-              <input
-                type="number"
-                required
-                min="1"
-                value={pricePaise}
-                onChange={(e) => setPricePaise(e.target.value)}
-                className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-              />
+          )}
+
+          {step === STEP.CONFIRMED && (
+            <div className="text-center py-10">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-peacock/10">
+                <Check className="h-6 w-6 text-peacock" />
+              </span>
+              <p className="mt-4 font-display text-2xl font-medium text-ink">Booking confirmed</p>
+              <p className="mt-1 text-sm text-muted">A GST invoice is on its way to {email || 'your email'}.</p>
+              <button onClick={() => navigate('/')} className="mt-6 text-peacock hover:text-ink font-medium underline underline-offset-2">Back to trips</button>
             </div>
-            <button
-              type="submit"
-              className="w-full py-2 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-            >
-              Continue
-            </button>
-          </form>
-        )}
+          )}
 
-        {step === STEP.CONTACT && (
-          <form className="space-y-4" onSubmit={handleContactSubmit}>
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Email</label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-              />
+          {step === STEP.FAILED && (
+            <div className="text-center py-10">
+              <p className="font-display text-xl font-medium text-ink">That didn&rsquo;t go through</p>
+              <p className="mt-1 text-sm text-muted">{error || 'No charge was made. You can try again.'}</p>
+              <button onClick={() => setStep(STEP.CONTACT)} className={btnPrimary + ' mt-6 w-auto px-6'}>Try again</button>
             </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Phone</label>
-              <input
-                type="tel"
-                required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full py-2 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-            >
-              Pay now
-            </button>
-          </form>
-        )}
-
-        {step === STEP.PROCESSING && (
-          <div className="text-center py-12">
-            <p className="text-gray-600">Confirming your payment...</p>
-          </div>
-        )}
-
-        {step === STEP.CONFIRMED && (
-          <div className="text-center py-12">
-            <p className="text-xl font-semibold text-green-700">Booking confirmed!</p>
-            <button onClick={() => navigate('/')} className="mt-4 text-blue-600 underline">
-              Back home
-            </button>
-          </div>
-        )}
-
-        {step === STEP.FAILED && (
-          <div className="text-center py-12">
-            <button
-              onClick={() => setStep(STEP.CONTACT)}
-              className="py-2 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-            >
-              Try again
-            </button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </MainLayout>
   );

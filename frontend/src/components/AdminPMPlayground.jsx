@@ -214,7 +214,7 @@ const ChartWrapper = ({ title, badge, children, modalChildren }) => {
             <button
               onClick={() => setOpen(true)}
               title="Enlarge chart"
-              className="p-1 rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-600 text-slate-400 transition-all opacity-0 group-hover:opacity-100"
+              className="p-1 rounded-md bg-slate-50 border border-slate-200 hover:bg-peacock/5 hover:border-peacock/30 hover:text-peacock text-slate-400 transition-all opacity-0 group-hover:opacity-100"
             >
               <Maximize2 size={13} />
             </button>
@@ -603,13 +603,13 @@ const ValueVsEffortChart = ({ data, onUpdateRow, setTooltip, moveTooltip, hideTo
       })
       .text(d => d.name).attr("font-size", enlarged ? "11px" : "9px").attr("font-weight","700").attr("fill","#334155");
 
-    dots.on("mouseover", (event,d) => { setTooltip(event.pageX, event.pageY, `<strong>${d.name}</strong><br/>Value: ${d.value}/10<br/>Effort: ${d.effort}/10<br/><span class="text-indigo-400 font-bold">Drag dot to edit!</span>`); })
+    dots.on("mouseover", (event,d) => { setTooltip(event.pageX, event.pageY, `<strong>${d.name}</strong><br/>Value: ${d.value}/10<br/>Effort: ${d.effort}/10<br/><span class="text-peacock font-bold">Drag dot to edit!</span>`); })
       .on("mousemove", (event) => moveTooltip(event.pageX, event.pageY))
       .on("mouseout", () => hideTooltip());
 
   }, [data, onUpdateRow, W, H, enlarged]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const badge = <span className="text-[9px] bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded text-indigo-600 font-bold uppercase animate-pulse">Drag Dots to Edit Table</span>;
+  const badge = <span className="text-[9px] bg-peacock/5 border border-peacock/30 px-2 py-0.5 rounded text-peacock font-bold uppercase">Drag Dots to Edit Table</span>;
 
   if (enlarged) {
     return (
@@ -811,7 +811,7 @@ const KanoModelChart = ({ data, setTooltip, moveTooltip, hideTooltip, enlarged }
   }
   return (
     <ChartWrapper title="Kano Model — S-Curves & Feature Classification"
-      badge={<span className="text-[9px] bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded text-indigo-600 font-bold uppercase">Kano Curves</span>}
+      badge={<span className="text-[9px] bg-peacock/5 border border-peacock/30 px-2 py-0.5 rounded text-peacock font-bold uppercase">Kano Curves</span>}
       modalChildren={<KanoModelChart data={data} setTooltip={setTooltip} moveTooltip={moveTooltip} hideTooltip={hideTooltip} enlarged />}
     >
       <div ref={containerRef} style={{ width: '100%', minHeight: 280 }}>
@@ -957,14 +957,14 @@ const BCGBubbleChart = ({ data, onUpdateRow, setTooltip, moveTooltip, hideToolti
       .style("stroke-linejoin", "round");
 
     bubbles.on("mouseover", (event, d) => {
-      setTooltip(event.pageX, event.pageY, `<strong>${d.name}</strong><br/>Market Growth: ${(d.growth * 100).toFixed(1)}%<br/>Mkt Share: ${d.share}x<br/>Revenue: ₹${d.revenue} cr<br/><span class="text-indigo-400 font-bold block mt-1">Drag bubble to edit!</span>`);
+      setTooltip(event.pageX, event.pageY, `<strong>${d.name}</strong><br/>Market Growth: ${(d.growth * 100).toFixed(1)}%<br/>Mkt Share: ${d.share}x<br/>Revenue: ₹${d.revenue} cr<br/><span class="text-peacock font-bold block mt-1">Drag bubble to edit!</span>`);
     })
     .on("mousemove", (event) => moveTooltip(event.pageX, event.pageY))
     .on("mouseout", () => hideTooltip());
 
   }, [data, onUpdateRow, W, H, enlarged]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const badge = <span className="text-[9px] bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded text-indigo-600 font-bold uppercase animate-pulse">Drag Bubbles to Edit</span>;
+  const badge = <span className="text-[9px] bg-peacock/5 border border-peacock/30 px-2 py-0.5 rounded text-peacock font-bold uppercase">Drag Bubbles to Edit</span>;
 
   if (enlarged) {
     return (
@@ -1344,14 +1344,14 @@ const PorterForcesChart = ({ data, onUpdateRow, setTooltip, moveTooltip, hideToo
 
     // Tooltips
     bars.on("mouseover", (event, d) => {
-      setTooltip(event.pageX, event.pageY, `<strong>${d.force}</strong><br/>Threat: ${d.threat}/5<br/>Notes: ${d.notes || 'None'}<br/><span class="text-indigo-400 font-bold block mt-1">Drag bar horizontal to edit!</span>`);
+      setTooltip(event.pageX, event.pageY, `<strong>${d.force}</strong><br/>Threat: ${d.threat}/5<br/>Notes: ${d.notes || 'None'}<br/><span class="text-peacock font-bold block mt-1">Drag bar horizontal to edit!</span>`);
     })
     .on("mousemove", (event) => moveTooltip(event.pageX, event.pageY))
     .on("mouseout", () => hideTooltip());
 
   }, [data, onUpdateRow, W, H, enlarged]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const badge = <span className="text-[9px] bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded text-indigo-600 font-bold uppercase animate-pulse">Drag Bars to Edit</span>;
+  const badge = <span className="text-[9px] bg-peacock/5 border border-peacock/30 px-2 py-0.5 rounded text-peacock font-bold uppercase">Drag Bars to Edit</span>;
 
   if (enlarged) {
     return (
@@ -1833,7 +1833,7 @@ const CohortRetentionChart = ({ data, setTooltip, moveTooltip, hideTooltip, enla
     paths.on("mouseover", function(event, d) {
       triggerHighlight(d.name);
       const ptsDesc = d.points.map(pt => `${pt.month}: ${Math.round(pt.val)}%`).join(" | ");
-      setTooltip(event.pageX, event.pageY, `<strong>${d.name}</strong><br/><span class="font-mono text-[10px] text-indigo-200">${ptsDesc}</span>`);
+      setTooltip(event.pageX, event.pageY, `<strong>${d.name}</strong><br/><span class="font-mono text-[10px] text-peacock">${ptsDesc}</span>`);
     })
     .on("mousemove", (event) => moveTooltip(event.pageX, event.pageY))
     .on("mouseout", () => {
@@ -1853,7 +1853,7 @@ const CohortRetentionChart = ({ data, setTooltip, moveTooltip, hideTooltip, enla
   return (
     <ChartWrapper
       title="Retention Performance (Curves)"
-      badge={<span className="text-[9px] bg-purple-50 border border-purple-200 px-2 py-0.5 rounded text-purple-600 font-bold uppercase animate-pulse">Hover Curves/Legend to Highlight</span>}
+      badge={<span className="text-[9px] bg-peacock/5 border border-peacock/30 px-2 py-0.5 rounded text-peacock font-bold uppercase">Hover Curves/Legend to Highlight</span>}
       modalChildren={<CohortRetentionChart data={data} setTooltip={setTooltip} moveTooltip={moveTooltip} hideTooltip={hideTooltip} enlarged />}
     >
       <div ref={containerRef} style={{ width: '100%', minHeight: 220 }}>
@@ -2153,13 +2153,13 @@ const AdminPMPlayground = () => {
   const groups = [
     {
       name: "Prioritisation backlogs",
-      icon: <Sliders className="h-4 w-4 text-purple-600" />,
+      icon: <Sliders className="h-4 w-4 text-peacock" />,
       color: "purple",
       keys: ["RICE", "WeightedScoring", "ValueVsEffort", "KanoModel", "WSJF", "MoSCoW", "OpportunityScoring"]
     },
     {
       name: "Strategy & Portfolios",
-      icon: <TrendingUp className="h-4 w-4 text-blue-600" />,
+      icon: <TrendingUp className="h-4 w-4 text-peacock" />,
       color: "blue",
       keys: ["BCGMatrix", "AnsoffMatrix", "Porter5Forces"]
     },
@@ -2195,8 +2195,8 @@ const AdminPMPlayground = () => {
       {/* --- PLAYGROUND LEFT NAV SIDEBAR (LIGHT MODE) --- */}
       <aside className="w-64 border-r border-slate-200 bg-white flex flex-col shrink-0">
         <div className="p-4 border-b border-slate-200 flex items-center gap-2">
-          <div className="p-2 rounded-lg bg-pink-50 border border-pink-200 text-pink-600">
-            <Activity className="h-5 w-5 animate-pulse" />
+          <div className="p-2 rounded-lg bg-peacock/10 border border-peacock/30 text-peacock">
+            <Activity className="h-5 w-5" />
           </div>
           <div>
             <h2 className="font-bold text-sm text-slate-800">PM Playground</h2>
@@ -2213,7 +2213,7 @@ const AdminPMPlayground = () => {
               placeholder="Search frameworks..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:border-pink-500/50"
+              className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:border-peacock"
             />
           </div>
         </div>
@@ -2224,7 +2224,7 @@ const AdminPMPlayground = () => {
             onClick={() => setActiveTab('index')}
             className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-colors ${
               activeTab === 'index' 
-                ? 'bg-pink-50 text-pink-600 border border-pink-100' 
+                ? 'bg-peacock/10 text-peacock border border-peacock/30' 
                 : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
             }`}
           >
@@ -2246,7 +2246,7 @@ const AdminPMPlayground = () => {
                     onClick={() => setActiveTab(k)}
                     className={`w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-left text-xs transition-all ${
                       active 
-                        ? 'bg-slate-100 text-pink-600 font-bold border-l-2 border-pink-500 pl-4' 
+                        ? 'bg-slate-100 text-peacock font-bold border-l-2 border-peacock pl-4' 
                         : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50 pl-3'
                     }`}
                   >
@@ -2315,9 +2315,9 @@ const AdminPMPlayground = () => {
           {activeTab === 'index' && (
             <>
               {/* Header hero section */}
-              <div className="relative p-6 rounded-2xl bg-gradient-to-r from-pink-500/5 via-indigo-500/5 to-white border border-slate-200 overflow-hidden shadow-sm">
+              <div className="relative p-6 rounded-2xl bg-gradient-to-r   to-white border border-slate-200 overflow-hidden shadow-sm">
                 <div className="relative z-10 max-w-2xl">
-                  <span className="text-[10px] uppercase font-bold text-pink-600 tracking-wider bg-pink-100 px-2.5 py-1 rounded border border-pink-200">
+                  <span className="text-[10px] uppercase font-bold text-peacock tracking-wider bg-peacock/10 px-2.5 py-1 rounded border border-peacock/30">
                     A Senior Consultant's Field Guide
                   </span>
                   <h2 className="text-2xl font-black text-slate-800 mt-3 mb-2">The Product Manager's Framework Playbook</h2>
@@ -2355,13 +2355,13 @@ const AdminPMPlayground = () => {
                             <div
                               key={k}
                               onClick={() => setActiveTab(k)}
-                              className="group p-5 rounded-xl bg-white border border-slate-200 hover:border-pink-500/40 hover:shadow-md transition-all duration-150 cursor-pointer flex flex-col justify-between hover:translate-y-[-2px]"
+                              className="group p-5 rounded-xl bg-white border border-slate-200 hover:border-peacock hover:shadow-md transition-all duration-150 cursor-pointer flex flex-col justify-between hover:translate-y-[-2px]"
                             >
                               <div>
                                 <div className="flex justify-between items-center mb-2">
                                   <span className={`text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
-                                    g.color === 'purple' ? 'bg-purple-50 text-purple-600 border border-purple-100' :
-                                    g.color === 'blue' ? 'bg-blue-50 text-blue-600 border border-blue-100' :
+                                    g.color === 'purple' ? 'bg-peacock/5 text-peacock border border-peacock/20' :
+                                    g.color === 'blue' ? 'bg-peacock/10 text-peacock border border-line' :
                                     g.color === 'emerald' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' :
                                     'bg-rose-50 text-rose-600 border border-rose-100'
                                   }`}>
@@ -2369,7 +2369,7 @@ const AdminPMPlayground = () => {
                                   </span>
                                   <span className="text-[10px] text-slate-400 font-mono">Excel Calculator</span>
                                 </div>
-                                <h4 className="font-extrabold text-sm text-slate-800 group-hover:text-pink-600 transition-colors">
+                                <h4 className="font-extrabold text-sm text-slate-800 group-hover:text-peacock transition-colors">
                                   {template.title}
                                 </h4>
                                 <p className="text-slate-500 text-xs mt-2 line-clamp-3 leading-relaxed">
@@ -2407,18 +2407,18 @@ const AdminPMPlayground = () => {
                   {/* Left Column: Descriptions */}
                   <div className="space-y-4">
                     {/* In Plain Words */}
-                    <div className="p-4 rounded-xl bg-gradient-to-br from-indigo-50/50 to-purple-50/50 border border-indigo-100">
-                      <span className="text-[9px] font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-1">
+                    <div className="p-4 rounded-xl bg-gradient-to-br   border border-peacock/20">
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-peacock flex items-center gap-1">
                         <Info size={11} /> In Plain Words
                       </span>
-                      <p className="text-xs text-indigo-900 mt-1 font-bold leading-relaxed">
+                      <p className="text-xs text-ink mt-1 font-bold leading-relaxed">
                         {template.inPlainWords}
                       </p>
                     </div>
 
                     {/* When to use */}
                     <div className="p-4 rounded-xl bg-white border border-slate-200">
-                      <span className="text-[9px] font-bold uppercase tracking-wider text-blue-600 block mb-1">
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-peacock block mb-1">
                         When to Reach for It
                       </span>
                       <p className="text-xs text-slate-600 leading-relaxed font-medium">
@@ -2466,7 +2466,7 @@ const AdminPMPlayground = () => {
                     {template.headers && (
                       <button
                         onClick={() => handleAddRow(activeTab)}
-                        className="flex items-center gap-1 px-3 py-1.5 rounded bg-pink-600 hover:bg-pink-700 text-xs font-semibold text-white transition-colors shadow-sm"
+                        className="flex items-center gap-1 px-3 py-1.5 rounded bg-ink hover:bg-ink text-xs font-semibold text-white transition-colors shadow-sm"
                       >
                         <Plus size={14} />
                         <span>Add Row</span>
@@ -2477,8 +2477,8 @@ const AdminPMPlayground = () => {
                   {/* Backend Calculation Logic & Input Guide Banner */}
                   <div className="p-4 rounded-xl bg-slate-900 text-slate-100 border border-slate-800 space-y-2 shadow-sm">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-pink-400 font-extrabold text-xs uppercase tracking-wider">
-                        <Activity size={14} className="animate-pulse text-pink-400" />
+                      <div className="flex items-center gap-2 text-peacock font-extrabold text-xs uppercase tracking-wider">
+                        <Activity size={14} className="animate-pulse text-peacock" />
                         <span>Backend Calculation Formula & Input Requirements</span>
                       </div>
                       <span className="text-[10px] bg-slate-800 border border-slate-700 text-slate-300 px-2.5 py-0.5 rounded font-mono font-bold">
@@ -2490,7 +2490,7 @@ const AdminPMPlayground = () => {
                     </div>
                     {template.inputGuidance && (
                       <p className="text-[11px] text-slate-300 leading-relaxed font-medium pt-1">
-                        <strong className="text-pink-300 font-bold">Input Guidance:</strong> {template.inputGuidance}
+                        <strong className="text-peacock font-bold">Input Guidance:</strong> {template.inputGuidance}
                       </p>
                     )}
                   </div>
@@ -2528,7 +2528,7 @@ const AdminPMPlayground = () => {
                                             type="number"
                                             value={dr.current}
                                             onChange={e => handleDriverChange(activeTab, idx, "current", e.target.value)}
-                                            className="w-24 bg-white border border-slate-200 rounded p-1 text-center font-bold text-yellow-600 focus:outline-none focus:border-pink-500"
+                                            className="w-24 bg-white border border-slate-200 rounded p-1 text-center font-bold text-yellow-600 focus:outline-none focus:border-peacock"
                                           />
                                         </td>
                                         <td className="p-3 bg-yellow-500/5">
@@ -2536,7 +2536,7 @@ const AdminPMPlayground = () => {
                                             type="number"
                                             value={dr.target}
                                             onChange={e => handleDriverChange(activeTab, idx, "target", e.target.value)}
-                                            className="w-24 bg-white border border-slate-200 rounded p-1 text-center font-bold text-yellow-600 focus:outline-none focus:border-pink-500"
+                                            className="w-24 bg-white border border-slate-200 rounded p-1 text-center font-bold text-yellow-600 focus:outline-none focus:border-peacock"
                                           />
                                         </td>
                                         <td className="p-3 text-right font-mono font-bold text-slate-700">
@@ -2562,7 +2562,7 @@ const AdminPMPlayground = () => {
                                         <td className="p-3 text-center font-mono">
                                           {summary.target.toFixed(4)}
                                         </td>
-                                        <td className="p-3 text-right font-mono text-indigo-650">
+                                        <td className="p-3 text-right font-mono text-peacock">
                                           +{summary.change.toFixed(4)}
                                         </td>
                                         <td className="p-3 text-right font-mono text-emerald-600">
@@ -2640,7 +2640,7 @@ const AdminPMPlayground = () => {
                                   type="number"
                                   value={data.inputs.arpu}
                                   onChange={e => handleInputChange(activeTab, "arpu", e.target.value)}
-                                  className="w-full bg-white border border-slate-200 rounded p-2 text-yellow-600 font-bold text-sm focus:outline-none focus:border-pink-500"
+                                  className="w-full bg-white border border-slate-200 rounded p-2 text-yellow-600 font-bold text-sm focus:outline-none focus:border-peacock"
                                 />
                               </div>
                               <div>
@@ -2654,7 +2654,7 @@ const AdminPMPlayground = () => {
                                   step="1"
                                   value={data.inputs.margin}
                                   onChange={e => handleInputChange(activeTab, "margin", e.target.value)}
-                                  className="w-full bg-white border border-slate-200 rounded p-2 text-yellow-600 font-bold text-sm focus:outline-none focus:border-pink-500"
+                                  className="w-full bg-white border border-slate-200 rounded p-2 text-yellow-600 font-bold text-sm focus:outline-none focus:border-peacock"
                                 />
                               </div>
                               <div>
@@ -2668,7 +2668,7 @@ const AdminPMPlayground = () => {
                                   step="1"
                                   value={data.inputs.churn}
                                   onChange={e => handleInputChange(activeTab, "churn", e.target.value)}
-                                  className="w-full bg-white border border-slate-200 rounded p-2 text-yellow-600 font-bold text-sm focus:outline-none focus:border-pink-500"
+                                  className="w-full bg-white border border-slate-200 rounded p-2 text-yellow-600 font-bold text-sm focus:outline-none focus:border-peacock"
                                 />
                               </div>
                               <div>
@@ -2679,7 +2679,7 @@ const AdminPMPlayground = () => {
                                   type="number"
                                   value={data.inputs.cac}
                                   onChange={e => handleInputChange(activeTab, "cac", e.target.value)}
-                                  className="w-full bg-white border border-slate-200 rounded p-2 text-yellow-600 font-bold text-sm focus:outline-none focus:border-pink-500"
+                                  className="w-full bg-white border border-slate-200 rounded p-2 text-yellow-600 font-bold text-sm focus:outline-none focus:border-peacock"
                                 />
                               </div>
                             </div>
@@ -2735,7 +2735,7 @@ const AdminPMPlayground = () => {
                                       <td className="py-2 font-mono text-slate-700">₹{sens.ltv}</td>
                                       <td className={`py-2 font-mono font-bold ${
                                         sens.ratio >= 3 ? 'text-emerald-600' :
-                                        sens.ratio >= 1.5 ? 'text-blue-650' : 'text-rose-600'
+                                        sens.ratio >= 1.5 ? 'text-peacock' : 'text-rose-600'
                                       }`}>
                                         {sens.ratio}x
                                       </td>
@@ -2782,7 +2782,7 @@ const AdminPMPlayground = () => {
                               </div>
 
                               <div className="col-span-2 border-b border-slate-200 pb-1.5 mt-2">
-                                <span className="text-[10px] font-bold uppercase text-indigo-650">Variant (B)</span>
+                                <span className="text-[10px] font-bold uppercase text-peacock">Variant (B)</span>
                               </div>
                               <div>
                                 <label className="block text-[10px] text-slate-500 mb-1">Visitors (raw count, e.g. 20000)</label>
@@ -2828,7 +2828,7 @@ const AdminPMPlayground = () => {
                               </div>
                               <div className="flex justify-between text-xs border-t border-slate-200 pt-2">
                                 <span className="text-slate-500">Z-Score:</span>
-                                <span className="font-mono font-extrabold text-indigo-600">{res.zScore}</span>
+                                <span className="font-mono font-extrabold text-peacock">{res.zScore}</span>
                               </div>
                               <div className="flex justify-between text-xs">
                                 <span className="text-slate-500">Significant at 95%? (|z|&gt;1.96):</span>
@@ -2886,7 +2886,7 @@ const AdminPMPlayground = () => {
                                       }
                                       handleWeightChange(activeTab, wKey, raw);
                                     }}
-                                    className="w-14 bg-white border border-slate-200 rounded p-1 text-center font-bold text-yellow-600 focus:outline-none focus:border-pink-500"
+                                    className="w-14 bg-white border border-slate-200 rounded p-1 text-center font-bold text-yellow-600 focus:outline-none focus:border-peacock"
                                   />
                                 </div>
                               );
@@ -2937,7 +2937,7 @@ const AdminPMPlayground = () => {
                                                 const v = h.valueType === "number" ? Number(e.target.value) : e.target.value;
                                                 handleCellChange(activeTab, rIdx, h.key, v);
                                               }}
-                                              className="w-full bg-white border border-slate-200 rounded p-1 text-slate-700 font-bold focus:outline-none focus:border-pink-500"
+                                              className="w-full bg-white border border-slate-200 rounded p-1 text-slate-700 font-bold focus:outline-none focus:border-peacock"
                                             >
                                               {h.options.map((opt, oIdx) => {
                                                 const isObj = typeof opt === "object";
@@ -2970,7 +2970,7 @@ const AdminPMPlayground = () => {
                                                 }
                                                 handleCellChange(activeTab, rIdx, h.key, v);
                                               }}
-                                              className={`w-full bg-white border border-slate-200 rounded p-1 font-bold text-yellow-600 focus:outline-none focus:border-pink-500 ${
+                                              className={`w-full bg-white border border-slate-200 rounded p-1 font-bold text-yellow-600 focus:outline-none focus:border-peacock ${
                                                 h.type === "number" || h.type === "percent" ? "text-center" : "text-left"
                                               }`}
                                             />
@@ -3084,13 +3084,13 @@ const AdminPMPlayground = () => {
                                     <tr className="bg-slate-50 font-extrabold border-t border-slate-200 text-slate-800">
                                       <td className="p-2 pl-4 text-left text-slate-600">Average</td>
                                       <td className="p-2 text-slate-400">—</td>
-                                      <td className="p-2 text-indigo-600">{(retentionStats.averages.m0 * 100)}%</td>
-                                      <td className="p-2 text-indigo-600">{(retentionStats.averages.m1 * 100).toFixed(0)}%</td>
-                                      <td className="p-2 text-indigo-600">{(retentionStats.averages.m2 * 100).toFixed(0)}%</td>
-                                      <td className="p-2 text-indigo-600">{(retentionStats.averages.m3 * 100).toFixed(0)}%</td>
-                                      <td className="p-2 text-indigo-600">{(retentionStats.averages.m4 * 100).toFixed(0)}%</td>
-                                      <td className="p-2 text-indigo-650">{(retentionStats.averages.m5 * 100).toFixed(0)}%</td>
-                                      <td className="p-2 text-indigo-650">{(retentionStats.averages.m6 * 100).toFixed(0)}%</td>
+                                      <td className="p-2 text-peacock">{(retentionStats.averages.m0 * 100)}%</td>
+                                      <td className="p-2 text-peacock">{(retentionStats.averages.m1 * 100).toFixed(0)}%</td>
+                                      <td className="p-2 text-peacock">{(retentionStats.averages.m2 * 100).toFixed(0)}%</td>
+                                      <td className="p-2 text-peacock">{(retentionStats.averages.m3 * 100).toFixed(0)}%</td>
+                                      <td className="p-2 text-peacock">{(retentionStats.averages.m4 * 100).toFixed(0)}%</td>
+                                      <td className="p-2 text-peacock">{(retentionStats.averages.m5 * 100).toFixed(0)}%</td>
+                                      <td className="p-2 text-peacock">{(retentionStats.averages.m6 * 100).toFixed(0)}%</td>
                                     </tr>
                                   </tbody>
                                 </table>
@@ -3174,11 +3174,11 @@ const AdminPMPlayground = () => {
                   {/* Right Column: Key takeaways or analysis */}
                   <div className="bg-white border border-slate-200 p-5 rounded-xl flex flex-col justify-between shadow-sm">
                     <div>
-                      <div className="flex items-center gap-2 mb-3 text-pink-600">
+                      <div className="flex items-center gap-2 mb-3 text-peacock">
                         <TrendingUp size={16} />
                         <h4 className="text-xs font-bold uppercase tracking-wider">Playbook Readout & Verdict</h4>
                       </div>
-                      <p className="text-xs text-slate-700 leading-relaxed font-bold mb-4 bg-slate-50 p-3 rounded-lg border-l-4 border-pink-500">
+                      <p className="text-xs text-slate-700 leading-relaxed font-bold mb-4 bg-slate-50 p-3 rounded-lg border-l-4 border-peacock">
                         {(() => {
                           if (activeTab === "RICE") return "Build top-ranked items first. If two RICE scores are close, prioritize the one with lower Effort as it de-risks value faster. Beware of inflated reach estimates — anchor them to actual customer metrics.";
                           if (activeTab === "WeightedScoring") return "Agree on criteria weights with all major stakeholders BEFORE grading options. This avoids reverse-engineering weights to support a favorite option.";
@@ -3205,15 +3205,15 @@ const AdminPMPlayground = () => {
                       <div className="space-y-2 mt-4 text-[11px] text-slate-500 leading-relaxed bg-slate-50 p-3 rounded border border-slate-200">
                         <span className="font-bold text-slate-700 block mb-1">Methodology Checklist:</span>
                         <div className="flex items-start gap-1.5 text-slate-600">
-                          <CheckCircle2 size={13} className="text-pink-600 mt-0.5 shrink-0" />
+                          <CheckCircle2 size={13} className="text-peacock mt-0.5 shrink-0" />
                           <span>Drag interactive elements on the D3 charts to dynamically modify table inputs.</span>
                         </div>
                         <div className="flex items-start gap-1.5 text-slate-600">
-                          <CheckCircle2 size={13} className="text-pink-600 mt-0.5 shrink-0" />
+                          <CheckCircle2 size={13} className="text-peacock mt-0.5 shrink-0" />
                           <span>Calculations and rankings update in real-time.</span>
                         </div>
                         <div className="flex items-start gap-1.5 text-slate-600">
-                          <CheckCircle2 size={13} className="text-pink-600 mt-0.5 shrink-0" />
+                          <CheckCircle2 size={13} className="text-peacock mt-0.5 shrink-0" />
                           <span>Local storage persistence maintains your edits between browser sessions.</span>
                         </div>
                       </div>

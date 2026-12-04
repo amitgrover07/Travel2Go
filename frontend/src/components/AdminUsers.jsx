@@ -105,14 +105,14 @@ const AdminUsers = () => {
   const getRoleColor = (roles) => {
     if (!roles || roles.length === 0) return 'bg-gray-100 text-gray-800';
     if (roles.includes('ADMIN')) return 'bg-red-100 text-red-800 border-red-200';
-    if (roles.includes('AGENT')) return 'bg-purple-100 text-purple-800 border-purple-200';
+    if (roles.includes('AGENT')) return 'bg-peacock/10 text-ink border-peacock/30';
     return 'bg-green-100 text-green-800 border-green-200';
   };
 
   const getProviderColor = (provider) => {
     switch (provider?.toUpperCase()) {
       case 'GOOGLE':
-        return 'bg-blue-50 text-blue-700 border border-blue-200';
+        return 'bg-peacock/10 text-peacock border border-peacock/30';
       case 'PHONE':
         return 'bg-yellow-50 text-yellow-800 border border-yellow-200';
       case 'LOCAL':
@@ -131,7 +131,7 @@ const AdminUsers = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b pb-4">
         <div>
           <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <Shield className="h-6 w-6 text-blue-600" />
+            <Shield className="h-6 w-6 text-peacock" />
             User Roles & Permissions
           </h2>
           <p className="text-gray-500 text-sm mt-1">
@@ -145,7 +145,7 @@ const AdminUsers = () => {
             placeholder="Search by name, email or role..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+            className="w-full pl-10 pr-4 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-marigold focus:border-line0 bg-white"
           />
           <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
         </div>
@@ -153,13 +153,13 @@ const AdminUsers = () => {
 
       {/* Users Count Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-blue-50 border border-blue-100 rounded-lg p-4 flex items-center gap-3">
-          <div className="p-2.5 bg-blue-100 text-blue-600 rounded-md">
+        <div className="bg-peacock/10 border border-line rounded-lg p-4 flex items-center gap-3">
+          <div className="p-2.5 bg-peacock/10 text-peacock rounded-md">
             <User className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-xs text-blue-600 uppercase font-bold tracking-wider">Total Registered</div>
-            <div className="text-2xl font-bold text-blue-900">{users.length}</div>
+            <div className="text-xs text-peacock uppercase font-bold tracking-wider">Total Registered</div>
+            <div className="text-2xl font-bold text-ink">{users.length}</div>
           </div>
         </div>
         <div className="bg-red-50 border border-red-100 rounded-lg p-4 flex items-center gap-3">
@@ -173,13 +173,13 @@ const AdminUsers = () => {
             </div>
           </div>
         </div>
-        <div className="bg-purple-50 border border-purple-100 rounded-lg p-4 flex items-center gap-3">
-          <div className="p-2.5 bg-purple-100 text-purple-600 rounded-md">
+        <div className="bg-peacock/5 border border-peacock/20 rounded-lg p-4 flex items-center gap-3">
+          <div className="p-2.5 bg-peacock/10 text-peacock rounded-md">
             <Key className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-xs text-purple-600 uppercase font-bold tracking-wider">Agents / Staff</div>
-            <div className="text-2xl font-bold text-purple-900">
+            <div className="text-xs text-peacock uppercase font-bold tracking-wider">Agents / Staff</div>
+            <div className="text-2xl font-bold text-ink">
               {users.filter(u => u.roles?.includes('AGENT')).length}
             </div>
           </div>
@@ -210,7 +210,7 @@ const AdminUsers = () => {
                       {/* User Info */}
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg overflow-hidden border border-blue-200">
+                          <div className="w-10 h-10 rounded-full bg-peacock/10 text-peacock flex items-center justify-center font-bold text-lg overflow-hidden border border-peacock/30">
                             {user.picture ? (
                               <img src={user.picture} alt={user.name} className="w-full h-full object-cover" />
                             ) : (
@@ -266,7 +266,7 @@ const AdminUsers = () => {
                             value={currentRole}
                             disabled={isUpdating}
                             onChange={(e) => handleRoleChange(user.id, user.email, user.phone, user.roles, e.target.value)}
-                            className="rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 px-3 py-1.5 text-sm bg-white border cursor-pointer font-medium text-gray-800 disabled:opacity-50"
+                            className="rounded-md border-gray-300 shadow-sm focus:border-line0 focus:ring-marigold px-3 py-1.5 text-sm bg-white border cursor-pointer font-medium text-gray-800 disabled:opacity-50"
                           >
                             <option value="USER">USER (Customer)</option>
                             <option value="AGENT">AGENT (Staff)</option>
@@ -274,7 +274,7 @@ const AdminUsers = () => {
                           </select>
                           
                           {isUpdating && (
-                            <Loader2 className="h-5 w-5 text-blue-600 animate-spin" />
+                            <Loader2 className="h-5 w-5 text-peacock animate-spin" />
                           )}
                         </div>
                       </td>

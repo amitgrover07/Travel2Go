@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../services/api';
+import AuthLayout, { authField, authLabel, btnPrimary } from '../components/AuthLayout';
 
 const ForgotPassword = () => {
   const [step, setStep] = useState(1); // 1: Email, 2: Code & New Password
@@ -36,90 +37,48 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-          Reset your password
-        </h2>
+    <AuthLayout
+      title="Reset your password"
+      subtitle={step === 1 ? 'We’ll email you a code to set a new password.' : 'Enter the code we emailed and choose a new password.'}
+      footer={<Link to="/login" className="font-medium text-peacock hover:text-ink">Back to sign in</Link>}
+    >
+      {error && (
+        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{String(error)}</div>
+      )}
+      {success && (
+        <div className="mb-4 rounded-lg border border-peacock/30 bg-peacock/10 px-4 py-3 text-sm text-peacock">{success}</div>
+      )}
+
+      {/* Two-step progress */}
+      <div className="mb-6 flex items-center gap-2 text-xs text-muted">
+        <span className={step === 1 ? 'text-ink font-medium' : ''}>1. Verify email</span>
+        <span className="flex-1 h-px bg-line" />
+        <span className={step === 2 ? 'text-ink font-medium' : ''}>2. New password</span>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
-          {error && (
-            <div className="mb-4 bg-red-50 border-l-4 border-red-400 p-4 text-sm text-red-700">
-              {error}
-            </div>
-          )}
-          {success && (
-            <div className="mb-4 bg-green-50 border-l-4 border-green-400 p-4 text-sm text-green-700">
-              {success}
-            </div>
-          )}
-
-          {step === 1 ? (
-            <form className="space-y-6" onSubmit={handleSendCode}>
-              <div>
-                <label className="block text-sm font-medium text-gray-700">Email address</label>
-                <div className="mt-1">
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                  />
-                </div>
-              </div>
-              <button
-                type="submit"
-                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-              >
-                Send Verification Code
-              </button>
-            </form>
-          ) : (
-            <form className="space-y-6" onSubmit={handleResetPassword}>
-              <div>
-                <label className="block text-sm font-medium text-gray-700">Verification Code</label>
-                <div className="mt-1">
-                  <input
-                    type="text"
-                    required
-                    value={code}
-                    onChange={(e) => setCode(e.target.value)}
-                    className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700">New Password</label>
-                <div className="mt-1">
-                  <input
-                    type="password"
-                    required
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                  />
-                </div>
-              </div>
-              <button
-                type="submit"
-                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-              >
-                Reset Password
-              </button>
-            </form>
-          )}
-
-          <div className="mt-6 text-center text-sm">
-            <Link to="/login" className="font-medium text-blue-600 hover:text-blue-500">
-              Back to Sign in
-            </Link>
+      {step === 1 ? (
+        <form className="space-y-5" onSubmit={handleSendCode}>
+          <div>
+            <label className={authLabel}>Email address</label>
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={authField} />
           </div>
-        </div>
-      </div>
-    </div>
+          <button type="submit" className={btnPrimary}>Send verification code</button>
+        </form>
+      ) : (
+        <form className="space-y-5" onSubmit={handleResetPassword}>
+          <div>
+            <label className={authLabel}>Verification code</label>
+            <input type="text" inputMode="numeric" required value={code} onChange={(e) => setCode(e.target.value)} className={authField + ' tracking-[0.3em]'} />
+          </div>
+          <div>
+            <label className={authLabel}>New password</label>
+            <input type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className={authField} />
+            <p className="mt-1.5 text-xs text-muted">At least 8 characters.</p>
+          </div>
+          <button type="submit" className={btnPrimary}>Reset password</button>
+        </form>
+      )}
+    </AuthLayout>
   );
 };
 
