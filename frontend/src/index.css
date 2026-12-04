@@ -31,9 +31,10 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Headings carry the display face; colour is inherited so headings on dark
+     panels (which set their own light text) stay legible. */
   h1, h2, h3 {
     font-family: var(--font-display);
-    color: var(--color-ink);
     font-optical-sizing: auto;
   }
 

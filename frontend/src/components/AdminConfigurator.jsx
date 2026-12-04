@@ -288,14 +288,14 @@ export default function AdminConfigurator() {
       {/* Configuration Creator/Editor (Left/Main Column) */}
       <div className="lg:w-1/2 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm overflow-y-auto max-h-[calc(100vh-8rem)]">
         <h2 className="text-xl font-bold text-gray-900 mb-5 pb-2 border-b border-gray-100 flex items-center gap-2">
-          <Settings className="text-indigo-600" />
+          <Settings className="text-peacock" />
           {editingId ? 'Edit Configuration' : 'Create Configuration'}
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Basic Details */}
           <div className="space-y-4 bg-gray-50/50 p-4.5 rounded-2xl border border-gray-100">
-            <h3 className="text-xs font-bold text-indigo-700 uppercase tracking-widest border-b pb-1.5 border-indigo-100">
+            <h3 className="text-xs font-bold text-peacock uppercase tracking-widest border-b pb-1.5 border-peacock/20">
               Basic Details
             </h3>
             <div className="grid grid-cols-2 gap-4">
@@ -309,7 +309,7 @@ export default function AdminConfigurator() {
                   required
                   value={formData.configCode}
                   onChange={handleTopLevelChange}
-                  className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm outline-none font-mono"
+                  className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all text-sm outline-none font-mono"
                 />
               </div>
               <div>
@@ -320,7 +320,7 @@ export default function AdminConfigurator() {
                   name="status"
                   value={formData.status}
                   onChange={handleTopLevelChange}
-                  className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm outline-none"
+                  className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all text-sm outline-none"
                 >
                   <option value="ACTIVE">ACTIVE</option>
                   <option value="INACTIVE">INACTIVE</option>
@@ -338,7 +338,7 @@ export default function AdminConfigurator() {
                 value={formData.title}
                 onChange={handleTopLevelChange}
                 placeholder="e.g. Standard Couple Package Setup"
-                className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm outline-none"
+                className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all text-sm outline-none"
               />
             </div>
             <div>
@@ -351,13 +351,13 @@ export default function AdminConfigurator() {
                 onChange={handleTopLevelChange}
                 placeholder="Details about exclusions, duration, or specifications..."
                 rows={3}
-                className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm outline-none"
+                className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all text-sm outline-none"
               />
             </div>
 
             {/* Attachment Rule */}
             <div className="border-t border-gray-200/60 pt-4 mt-2">
-              <h4 className="text-xs font-bold text-indigo-700 uppercase tracking-widest mb-3">
+              <h4 className="text-xs font-bold text-peacock uppercase tracking-widest mb-3">
                 Attachment Rule
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -375,7 +375,7 @@ export default function AdminConfigurator() {
                         targetValue: '' // Reset value when changing type
                       }));
                     }}
-                    className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm outline-none"
+                    className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all text-sm outline-none"
                   >
                     <option value="NONE">Do Not Attach Automatically</option>
                     <option value="DESTINATION">By Destination</option>
@@ -393,7 +393,7 @@ export default function AdminConfigurator() {
                       value={formData.targetValue}
                       onChange={handleTopLevelChange}
                       required
-                      className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm outline-none"
+                      className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all text-sm outline-none"
                     >
                       <option value="">-- Choose Destination --</option>
                       {uniqueDestinations.map(dest => (
@@ -413,7 +413,7 @@ export default function AdminConfigurator() {
                       value={formData.targetValue}
                       onChange={handleTopLevelChange}
                       required
-                      className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm outline-none"
+                      className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-marigold focus:border-peacock transition-all text-sm outline-none"
                     >
                       <option value="">-- Choose Package --</option>
                       {packages.map(pkg => (
@@ -430,9 +430,9 @@ export default function AdminConfigurator() {
 
           {/* Options List / Editor */}
           <div className="space-y-5 bg-gray-50/50 p-4.5 rounded-2xl border border-gray-100">
-            <h3 className="text-xs font-bold text-indigo-700 uppercase tracking-widest border-b pb-1.5 border-indigo-100 flex items-center justify-between">
+            <h3 className="text-xs font-bold text-peacock uppercase tracking-widest border-b pb-1.5 border-peacock/20 flex items-center justify-between">
               <span>Configuration Options</span>
-              <span className="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full lowercase">
+              <span className="text-[10px] bg-peacock/10 text-peacock px-2 py-0.5 rounded-full lowercase">
                 {formData.options.length} options
               </span>
             </h3>
@@ -440,7 +440,7 @@ export default function AdminConfigurator() {
             {/* Sub-form to add/edit single Option */}
             <div className="bg-white p-4 rounded-xl border border-gray-100 space-y-4 shadow-sm">
               <h4 className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
-                <Plus size={14} className="text-indigo-600" />
+                <Plus size={14} className="text-peacock" />
                 {editingOptionIndex !== null ? 'Edit Custom Option' : 'Add Custom Option'}
               </h4>
               
@@ -515,9 +515,9 @@ export default function AdminConfigurator() {
               </div>
 
               {optionData.basePrice !== '' && (
-                <div className="p-3 bg-indigo-50 border border-indigo-100 rounded-lg flex justify-between items-center text-xs">
+                <div className="p-3 bg-peacock/5 border border-peacock/20 rounded-lg flex justify-between items-center text-xs">
                   <span className="text-gray-500 font-medium">Final Option Price (with markup):</span>
-                  <span className="font-extrabold text-indigo-700">₹{formatCurrency(optionData.price)} INR</span>
+                  <span className="font-extrabold text-peacock">₹{formatCurrency(optionData.price)} INR</span>
                 </div>
               )}
 
@@ -534,7 +534,7 @@ export default function AdminConfigurator() {
                 <button
                   type="button"
                   onClick={handleAddOption}
-                  className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-md shadow-indigo-600/10 hover:shadow-lg"
+                  className="px-4 py-1.5 bg-ink hover:bg-ink-soft text-white text-xs font-bold rounded-lg transition-all flex items-center gap-1 shadow-md shadow-indigo-600/10 hover:shadow-lg"
                 >
                   {editingOptionIndex !== null ? 'Update Option' : 'Add Option'}
                 </button>
@@ -556,15 +556,15 @@ export default function AdminConfigurator() {
                   return (
                     <div 
                       key={idx} 
-                      className="flex items-center justify-between p-3.5 bg-white border border-gray-100 rounded-xl hover:border-indigo-300 transition-all shadow-sm group"
+                      className="flex items-center justify-between p-3.5 bg-white border border-gray-100 rounded-xl hover:border-peacock/30 transition-all shadow-sm group"
                     >
                       <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                        <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-lg shadow-sm">
+                        <div className="p-2.5 bg-peacock/5 text-peacock rounded-lg shadow-sm">
                           <IconComponent className="h-4.5 w-4.5" />
                         </div>
                         <div className="min-w-0 flex-1 pr-3">
                           <div className="flex items-center gap-2 mb-0.5">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-peacock bg-peacock/5 px-2 py-0.5 rounded-md">
                               {opt.categoryName}
                             </span>
                             <span className="text-[10px] font-semibold text-gray-500">
@@ -579,7 +579,7 @@ export default function AdminConfigurator() {
 
                       <div className="flex items-center gap-3.5 shrink-0">
                         <div className="text-right">
-                          <span className="text-xs font-extrabold text-indigo-600 block">
+                          <span className="text-xs font-extrabold text-peacock block">
                             ₹{formatCurrency(opt.price)}
                           </span>
                           <span className="text-[9px] font-semibold text-gray-400">
@@ -591,7 +591,7 @@ export default function AdminConfigurator() {
                           <button
                             type="button"
                             onClick={() => handleEditOption(idx)}
-                            className="p-1.5 text-blue-500 hover:bg-blue-50 rounded border border-transparent hover:border-blue-100 transition-colors"
+                            className="p-1.5 text-peacock hover:bg-peacock/10 rounded border border-transparent hover:border-line transition-colors"
                             title="Edit Option"
                           >
                             <Edit2 size={13} />
@@ -611,16 +611,16 @@ export default function AdminConfigurator() {
                 })}
 
                 {/* Total Cost Summary */}
-                <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-xl flex items-center justify-between mt-3 shadow-inner">
+                <div className="p-4 bg-peacock/5 border border-peacock/20 rounded-xl flex items-center justify-between mt-3 shadow-inner">
                   <div>
-                    <p className="text-[10px] font-extrabold text-indigo-600 uppercase tracking-widest">Total Configuration Pricing</p>
+                    <p className="text-[10px] font-extrabold text-peacock uppercase tracking-widest">Total Configuration Pricing</p>
                     <p className="text-xs text-gray-500 mt-0.5">Sum of all individual items</p>
                   </div>
                   <div className="text-right">
-                    <span className="text-lg font-black text-indigo-800 flex items-center gap-0.5 justify-end">
+                    <span className="text-lg font-black text-ink flex items-center gap-0.5 justify-end">
                       ₹{formatCurrency(totalCost)}
                     </span>
-                    <span className="text-[9px] font-bold text-indigo-600 uppercase tracking-wider">INR</span>
+                    <span className="text-[9px] font-bold text-peacock uppercase tracking-wider">INR</span>
                   </div>
                 </div>
               </div>
@@ -640,7 +640,7 @@ export default function AdminConfigurator() {
             <button
               type="submit"
               disabled={saving}
-              className="flex items-center gap-1.5 px-7 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-600/15 hover:shadow-xl hover:shadow-indigo-600/20 text-sm transition-all disabled:bg-indigo-400"
+              className="flex items-center gap-1.5 px-7 py-2.5 bg-ink hover:bg-ink-soft text-white font-bold rounded-xl shadow-lg shadow-indigo-600/15 hover:shadow-xl hover:shadow-indigo-600/20 text-sm transition-all disabled:bg-peacock/10"
             >
               <Save size={16} />
               {saving ? 'Saving...' : (editingId ? 'Update Configuration' : 'Save Configuration')}
@@ -663,7 +663,7 @@ export default function AdminConfigurator() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search setups..."
-              className="w-full pl-9 pr-3.5 py-1.5 text-xs bg-white border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 transition-all font-semibold"
+              className="w-full pl-9 pr-3.5 py-1.5 text-xs bg-white border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-marigold transition-all font-semibold"
             />
           </div>
         </div>
@@ -671,7 +671,7 @@ export default function AdminConfigurator() {
         <div className="overflow-y-auto flex-1 p-5 space-y-4">
           {loading ? (
             <div className="h-full flex flex-col items-center justify-center gap-2">
-              <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-4 border-peacock border-t-transparent rounded-full animate-spin" />
               <span className="text-xs font-semibold text-gray-400">Loading configurations...</span>
             </div>
           ) : configurations.length === 0 ? (
@@ -691,11 +691,11 @@ export default function AdminConfigurator() {
                 return (
                   <div 
                     key={cfg.id} 
-                    className="group relative flex flex-col md:flex-row gap-4 justify-between items-start md:items-center rounded-2xl border border-gray-200 bg-white p-4.5 hover:border-indigo-500 hover:shadow-lg transition-all"
+                    className="group relative flex flex-col md:flex-row gap-4 justify-between items-start md:items-center rounded-2xl border border-gray-200 bg-white p-4.5 hover:border-peacock hover:shadow-lg transition-all"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1.5">
-                        <span className="text-[10px] font-mono font-black bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md">
+                        <span className="text-[10px] font-mono font-black bg-peacock/5 text-peacock px-2 py-0.5 rounded-md">
                           {cfg.configCode}
                         </span>
                         <span className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full ${
@@ -707,13 +707,13 @@ export default function AdminConfigurator() {
                           {(cfg.options || []).length} Options
                         </span>
                         {cfg.targetType && cfg.targetType !== 'NONE' && (
-                          <span className="text-[9px] font-extrabold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">
+                          <span className="text-[9px] font-extrabold bg-peacock/5 text-peacock px-2 py-0.5 rounded-full">
                             Attached: {cfg.targetType === 'DESTINATION' ? `Dest: ${cfg.targetValue}` : `Pkg: ${packages.find(p => p.id === cfg.targetValue)?.packageCode || cfg.targetValue}`}
                           </span>
                         )}
                       </div>
                       
-                      <h3 className="font-extrabold text-gray-900 text-sm truncate group-hover:text-indigo-700 transition-colors">
+                      <h3 className="font-extrabold text-gray-900 text-sm truncate group-hover:text-peacock transition-colors">
                         {cfg.title}
                       </h3>
                       {cfg.description && (
@@ -723,7 +723,7 @@ export default function AdminConfigurator() {
                       )}
                       
                       {/* Price Tag */}
-                      <div className="mt-2 text-xs font-black text-indigo-600 flex items-center gap-0.5">
+                      <div className="mt-2 text-xs font-black text-peacock flex items-center gap-0.5">
                         <span className="text-[10px] font-bold text-gray-400">Total Setup:</span>
                         ₹{formatCurrency(configSum)} INR
                       </div>
@@ -732,7 +732,7 @@ export default function AdminConfigurator() {
                     <div className="flex gap-2 w-full md:w-auto justify-end border-t md:border-t-0 pt-3 md:pt-0 mt-2.5 md:mt-0 shrink-0">
                       <button 
                         onClick={() => handleEditConfig(cfg)} 
-                        className="text-blue-500 hover:bg-blue-50 p-2 rounded-xl transition-all border border-transparent hover:border-blue-100"
+                        className="text-peacock hover:bg-peacock/10 p-2 rounded-xl transition-all border border-transparent hover:border-line"
                         title="Edit Setup"
                       >
                         <Edit2 size={15} />
