@@ -1,5 +1,6 @@
 package com.travel2go.backend.config;
 
+import com.travel2go.backend.security.CloudRunOidcTokenProvider;
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,8 +12,8 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 
 /**
  * Propagates the caller's Authorization header onto outbound Feign requests so
- * downstream services see the same JWT. (B5: replaced System.out/err with SLF4J -
- * the previous prints were noise in production logs.)
+ * downstream services see the same JWT, and attaches a Cloud Run OIDC ID token
+ * in {@code X-Serverless-Authorization} when calling {@code *.run.app} backends.
  */
 @Configuration
 public class FeignConfig implements RequestInterceptor {
@@ -21,6 +22,11 @@ public class FeignConfig implements RequestInterceptor {
 
     @Override
     public void apply(RequestTemplate template) {
+        if (template.feignTarget() != null) {
+            CloudRunOidcTokenProvider.getIdTokenForUrl(template.feignTarget().url())
+                    .ifPresent(token -> template.header(
+                            CloudRunOidcTokenProvider.SERVERLESS_AUTH_HEADER, "Bearer " + token));
+        }
         ServletRequestAttributes attributes =
                 (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         if (attributes == null) {

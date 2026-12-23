@@ -1,5 +1,5 @@
-FROM eclipse-temurin:25-jdk-jammy
+FROM eclipse-temurin:25-jre-jammy
 WORKDIR /app
 COPY target/*.jar app.jar
-EXPOSE ${PORT}
+EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]

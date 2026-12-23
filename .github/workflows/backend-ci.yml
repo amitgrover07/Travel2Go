@@ -30,10 +30,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '25'
           distribution: 'temurin'
           cache: maven
 
@@ -41,13 +41,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.m2/wrapper
-          key: ${{ runner.os }}-maven-wrapper-${{ hashFiles('microservices/*/.mvn/wrapper/maven-wrapper.properties') }}
+          key: ${{ runner.os }}-maven-wrapper-${{ hashFiles('microservices/.mvn/wrapper/maven-wrapper.properties') }}
 
       - name: Build shared modules (common-models, platform-security)
         run: |
           if [ -f "microservices/${{ matrix.service }}/pom.xml" ]; then
-            cd microservices/common-models && ./mvnw -q clean install
-            cd ../platform-security && ./mvnw -q clean install
+            cd microservices && ./mvnw -q -pl common-models,platform-security clean install -DskipTests
           fi
 
       - name: Test ${{ matrix.service }}
@@ -65,5 +64,5 @@ jobs:
           PAYMENT_SERVICE_URL: "http://test-payment"
           NOTIFICATION_SERVICE_URL: "http://test-notification"
         run: |
-          cd microservices/${{ matrix.service }}
-          ./mvnw -q clean verify
+          cd microservices
+          ./mvnw -q -pl ${{ matrix.service }} clean verify

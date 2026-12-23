@@ -53,8 +53,15 @@ else
   echo " Artifact Registry repository already exists."
 fi
 
-# 4. Create Cloud Storage Buckets
-echo "[4/7] Provisioning Cloud Storage Buckets..."
+# 4. Create Firestore named database (travel2go-db) & Cloud Storage Buckets
+echo "[4/7] Provisioning Firestore 'travel2go-db' and Cloud Storage Buckets..."
+if ! gcloud firestore databases describe --database=travel2go-db &>/dev/null; then
+  gcloud firestore databases create --database=travel2go-db --location="${REGION}" --type=firestore-native
+  echo " Firestore database 'travel2go-db' created."
+else
+  echo " Firestore database 'travel2go-db' already exists."
+fi
+
 for b in "${MEDIA_BUCKET}" "${EMAIL_BUCKET}"; do
   if ! gcloud storage buckets describe "gs://${b}" &>/dev/null; then
     gcloud storage buckets create "gs://${b}" --location="${REGION}" --uniform-bucket-level-access
@@ -107,7 +114,7 @@ for sa in "${READERS[@]}"; do
   gcloud storage buckets add-iam-policy-binding "gs://${MEDIA_BUCKET}" --member="serviceAccount:${sa_email}" --role="roles/storage.objectViewer" --quiet >/dev/null
 done
 gcloud storage buckets add-iam-policy-binding "gs://${MEDIA_BUCKET}" --member="serviceAccount:t2g-media@${PROJECT_ID}.iam.gserviceaccount.com" --role="roles/storage.objectAdmin" --quiet >/dev/null
-gcloud storage buckets add-iam-policy-binding "gs://${EMAIL_BUCKET}" --member="serviceAccount:t2g-notification@${PROJECT_ID}.iam.gserviceaccount.com" --role="roles/storage.objectViewer" --quiet >/dev/null
+gcloud storage buckets add-iam-policy-binding "gs://${EMAIL_BUCKET}" --member="serviceAccount:t2g-notification@${PROJECT_ID}.iam.gserviceaccount.com" --role="roles/storage.objectAdmin" --quiet >/dev/null
 
 # Cloud SQL client role for payment-service
 gcloud projects add-iam-policy-binding "${PROJECT_ID}" --member="serviceAccount:t2g-payment@${PROJECT_ID}.iam.gserviceaccount.com" --role="roles/cloudsql.client" --condition=None --quiet >/dev/null

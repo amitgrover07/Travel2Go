@@ -30,6 +30,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         // Invoice generation is internal/admin (driven by the booking/payment flow).
                         .requestMatchers(HttpMethod.POST, "/api/invoices").hasAuthority("ROLE_ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/org/*/gst-invoice/*").hasAuthority("ROLE_ADMIN")

@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
  * PRD-OPEN: service-to-service auth. payment-service's refund endpoint is ROLE_ADMIN;
  * a dedicated service credential needs wiring before the live hop works.
  */
-@FeignClient(name = "payment-service", url = "${PAYMENT_SERVICE_URL:http://localhost:8083}",
+@FeignClient(name = "payment-service", url = "${PAYMENT_SERVICE_URL:http://localhost:8088}",
         contextId = "paymentRefundClient",
         fallbackFactory = PaymentRefundClientFallbackFactory.class)
 public interface PaymentRefundClient {

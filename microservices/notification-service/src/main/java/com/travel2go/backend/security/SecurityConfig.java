@@ -23,6 +23,7 @@ public class SecurityConfig {
                         .permissionsPolicy(permissions -> permissions.policy("camera=(), microphone=(), geolocation=()"))
                 )
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         .requestMatchers("/api/notifications/**").permitAll()
                         .anyRequest().authenticated()
                 )

@@ -30,6 +30,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         // Disruption ingestion is an admin/feed webhook (F4), not an end-user action.
                         .requestMatchers(HttpMethod.POST, "/api/trips/legs/*/disruptions").hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()

@@ -32,9 +32,17 @@ resource "google_cloud_run_service_iam_member" "booking_invokers" {
 # api-gateway is bound here as the presumed future caller; confirm and adjust when
 # the payment flow is wired (likely api-gateway and/or booking/trip).
 resource "google_cloud_run_service_iam_member" "payment_invokers" {
-  for_each = toset(["gateway"])
+  for_each = toset(["gateway", "trip"])
   location = var.region
   service  = "payment-service"
+  role     = "roles/run.invoker"
+  member   = "serviceAccount:${google_service_account.svc[each.key].email}"
+}
+
+resource "google_cloud_run_service_iam_member" "notification_invokers" {
+  for_each = toset(["identity", "booking", "trip"])
+  location = var.region
+  service  = "notification-service"
   role     = "roles/run.invoker"
   member   = "serviceAccount:${google_service_account.svc[each.key].email}"
 }

@@ -54,8 +54,16 @@ if (-not $repoExists) {
     Write-Host " Artifact Registry repository already exists." -ForegroundColor Green
 }
 
-# 4. Create Cloud Storage Buckets
-Write-Host "[4/7] Provisioning Cloud Storage Buckets..." -ForegroundColor Yellow
+# 4. Create Firestore named database (travel2go-db) & Cloud Storage Buckets
+Write-Host "[4/7] Provisioning Firestore 'travel2go-db' and Cloud Storage Buckets..." -ForegroundColor Yellow
+$fsExists = gcloud firestore databases describe --database=travel2go-db --format="value(name)" 2>$null
+if (-not $fsExists) {
+    gcloud firestore databases create --database=travel2go-db --location=$Region --type=firestore-native
+    Write-Host " Firestore database 'travel2go-db' created." -ForegroundColor Green
+} else {
+    Write-Host " Firestore database 'travel2go-db' already exists." -ForegroundColor Green
+}
+
 $buckets = @($MediaBucket, $EmailBucket)
 foreach ($b in $buckets) {
     $bExists = gcloud storage buckets describe "gs://$b" --format="value(name)" 2>$null
@@ -112,7 +120,7 @@ foreach ($sa in $readers) {
     gcloud storage buckets add-iam-policy-binding "gs://$MediaBucket" --member="serviceAccount:$saEmail" --role="roles/storage.objectViewer" --quiet | Out-Null
 }
 gcloud storage buckets add-iam-policy-binding "gs://$MediaBucket" --member="serviceAccount:t2g-media@$ProjectId.iam.gserviceaccount.com" --role="roles/storage.objectAdmin" --quiet | Out-Null
-gcloud storage buckets add-iam-policy-binding "gs://$EmailBucket" --member="serviceAccount:t2g-notification@$ProjectId.iam.gserviceaccount.com" --role="roles/storage.objectViewer" --quiet | Out-Null
+gcloud storage buckets add-iam-policy-binding "gs://$EmailBucket" --member="serviceAccount:t2g-notification@$ProjectId.iam.gserviceaccount.com" --role="roles/storage.objectAdmin" --quiet | Out-Null
 
 # Cloud SQL client role for payment-service
 gcloud projects add-iam-policy-binding $ProjectId --member="serviceAccount:t2g-payment@$ProjectId.iam.gserviceaccount.com" --role="roles/cloudsql.client" --condition=None --quiet | Out-Null

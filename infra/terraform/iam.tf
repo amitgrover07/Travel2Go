@@ -56,7 +56,7 @@ resource "google_storage_bucket_iam_member" "media_writer" {
 
 resource "google_storage_bucket_iam_member" "notification_email_bucket" {
   bucket = var.gcs_email_bucket_name
-  role   = "roles/storage.objectViewer"
+  role   = "roles/storage.objectAdmin"
   member = "serviceAccount:${google_service_account.svc["notification"].email}"
 }
 

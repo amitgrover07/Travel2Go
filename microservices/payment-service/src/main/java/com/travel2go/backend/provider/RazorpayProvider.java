@@ -40,7 +40,8 @@ import java.util.Map;
 @ConditionalOnProperty(name = "payment.provider", havingValue = "razorpay", matchIfMissing = true)
 public class RazorpayProvider implements PaymentProvider {
 
-    private static final int MIN_SECRET_BYTES = 32;
+    private static final int MIN_KEY_SECRET_BYTES = 16;
+    private static final int MIN_WEBHOOK_SECRET_BYTES = 32;
 
     @Value("${razorpay.key-id}")
     private String keyId;
@@ -56,8 +57,8 @@ public class RazorpayProvider implements PaymentProvider {
     @PostConstruct
     void init() {
         requireNonBlank(keyId, "razorpay.key-id");
-        requireMinLength(keySecret, "razorpay.key-secret");
-        requireMinLength(webhookSecret, "razorpay.webhook-secret");
+        requireMinLength(keySecret, "razorpay.key-secret", MIN_KEY_SECRET_BYTES);
+        requireMinLength(webhookSecret, "razorpay.webhook-secret", MIN_WEBHOOK_SECRET_BYTES);
         try {
             client = new RazorpayClient(keyId, keySecret);
         } catch (RazorpayException e) {
@@ -71,11 +72,11 @@ public class RazorpayProvider implements PaymentProvider {
         }
     }
 
-    private static void requireMinLength(String value, String name) {
+    private static void requireMinLength(String value, String name, int minBytes) {
         int len = value == null ? 0 : value.getBytes(StandardCharsets.UTF_8).length;
-        if (len < MIN_SECRET_BYTES) {
+        if (len < minBytes) {
             throw new IllegalStateException(
-                    name + " must be set and at least " + MIN_SECRET_BYTES + " bytes (was " + len
+                    name + " must be set and at least " + minBytes + " bytes (was " + len
                             + "). Refusing to start.");
         }
     }

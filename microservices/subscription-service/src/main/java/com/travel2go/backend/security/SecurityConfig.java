@@ -30,6 +30,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         // Renewal billing is an internal/admin webhook, not an end-user action.
                         .requestMatchers(HttpMethod.POST, "/api/subscriptions/*/renew").hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
