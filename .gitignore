@@ -7,3 +7,5 @@ graphify-out/
 .impeccable/
 .github/modernize/
 .DS_Store
+*.log
+*.class
