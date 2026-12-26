@@ -1,7 +1,5 @@
 # P1.2 Booking Validation Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** booking-service independently re-validates the quote-token before persisting a leg booking (never trusting trip-service's caller), persists it as `PENDING`, and confirms it — and the corresponding trip-service `Leg` — only when a verified `payment.captured` event arrives. Closes the P1.1-review IDOR on payment-service's `getStatus`.
 
 **Architecture:** `LegBookingController` thins into a `LegBookingService` (mirrors `PaymentService` from P1.1). A new `PaymentCapturedConsumer` in booking-service and a separate, independent one in trip-service both subscribe to the same `payment.captured` event payment-service already publishes on `trip.exchange` (fan-out, not a synchronous callback chain) — booking-service's confirms the `Booking` and notifies; trip-service's flips the matching `Leg` from a new `PENDING` status to `CONFIRMED`. Both are idempotent via a status-guard, same pattern P1.1's final review validated for payment-service itself.

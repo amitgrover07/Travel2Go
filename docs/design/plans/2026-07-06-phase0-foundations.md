@@ -1,7 +1,5 @@
 # Travel2Go Phase 0 — Foundations & Cleanup Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Lay the foundation for the Travel2Go journey platform: retire the dead `backend/` monolith, add the `Trip`/`Leg`/`Traveller`/`TravellerGroup` domain model to `common-models`, stand up `trip-service` and `payment-service` as new Cloud Run microservices, wire `booking-service` to accept leg-level bookings orchestrated by `trip-service`, and clean up the repo (`tree.txt` dumps, `OPEN_QUESTIONS.md`, `MIGRATIONS.md`).
 
 **Architecture:** Two new Spring Boot 3.2.4 microservices (`trip-service`, `payment-service`) join the existing `microservices/` fleet behind `api-gateway`, following the exact pom/Dockerfile/Firestore/JWT pattern already used by `booking-service` and `media-service`. `trip-service` becomes the new spine: it owns `Trip`/`Leg` Firestore collections, publishes to a new `trip.exchange` RabbitMQ topic exchange, and calls `booking-service` via Feign (the same client pattern `booking-service` already uses to call `package-service`). `payment-service` introduces a `quoteToken` (a signed JWT carrying legId + price) that must validate before any charge — this is the code-level enforcement of "first price = final price."

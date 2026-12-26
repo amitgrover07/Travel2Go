@@ -19,7 +19,7 @@ import java.util.Map;
  * Real Razorpay integration - active by default (payment.provider unset or
  * =razorpay). Assumptions made against razorpay-java 1.4.x (verify against
  * current Razorpay docs before going live - see hand-back notes in
- * docs/superpowers/plans/2026-08-31-p1-1-payment-provider.md Task 6):
+ * docs/design/plans/2026-08-31-p1-1-payment-provider.md Task 6):
  *   - Orders API: client.orders.create(JSONObject) returns an Order whose
  *     "id" field is the provider order id.
  *   - Webhook signature: com.razorpay.Utils.verifyWebhookSignature(payload,

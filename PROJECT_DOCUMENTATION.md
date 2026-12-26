@@ -1,6 +1,6 @@
 # Travel2Go — Complete Project Documentation
 
-Consolidated from all repo markdown sources: `MIGRATIONS.md`, `OPEN_QUESTIONS.md`, `PROJECT_OVERVIEW.md`, `docs/superpowers/plans/2026-07-06-phase0-foundations.md` (Phase 0 implementation plan), `frontend/README.md`, `scratch/step_168.md`, plus direct source-tree verification (current as of 2026-08-12, git branch `main`). Where the Phase 0 plan and current code diverge, current code wins and is noted.
+Consolidated from all repo markdown sources: `MIGRATIONS.md`, `OPEN_QUESTIONS.md`, `PROJECT_OVERVIEW.md`, `docs/design/plans/2026-07-06-phase0-foundations.md` (Phase 0 implementation plan), `frontend/README.md`, plus direct source-tree verification (current as of 2026-08-12, git branch `main`). Where the Phase 0 plan and current code diverge, current code wins and is noted.
 
 ---
 
@@ -176,7 +176,7 @@ Deleted: the `backend/` monolith (entire Spring Boot app) and six duplicated `tr
 
 ## 8. Phase 0 implementation plan — full breakdown
 
-Source: `docs/superpowers/plans/2026-07-06-phase0-foundations.md` (a `superpowers`-formatted agentic implementation plan; drove the current trip/payment architecture). Summarized here — full plan retains the literal code scaffolding if needed for reference.
+Source: `docs/design/plans/2026-07-06-phase0-foundations.md` (Phase 0 implementation plan; drove the current trip/payment architecture). Summarized here — full plan retains the literal code scaffolding if needed for reference.
 
 **Goal:** retire the dead `backend/` monolith; add `Trip`/`Leg`/`Traveller`/`TravellerGroup` to `common-models`; stand up `trip-service` and `payment-service` as new Cloud Run microservices; wire `booking-service` to accept leg-level bookings orchestrated by `trip-service`; clean up the repo (`tree.txt` dumps, add `OPEN_QUESTIONS.md`/`MIGRATIONS.md`).
 
@@ -233,9 +233,9 @@ Standard Vite React template readme (not project-specific):
 
 ---
 
-## 10. Hotel & Transport Allocation business spec (from `scratch/step_168.md`)
+## 10. Hotel & Transport Allocation business spec
 
-`scratch/step_168.md` is a raw captured prompt (an "Antigravity UI/UX" spec request, dated 2026-06-19, editor-context metadata attached), not an authored project doc — but it documents the intended business logic behind `AllocationRule`/`ConfiguratorCategoryController` in `package-service`, so it's summarized here for completeness. Truncated in the source (~2022 bytes cut mid-document).
+Summarizes the intended business logic behind `AllocationRule`/`ConfiguratorCategoryController` in `package-service` (originally drafted on 2026-06-19). Truncated in the original capture (~2022 bytes cut mid-document).
 
 **Age classification** (applied to every guest before allocation):
 - Adult (A): age ≥ 12.
@@ -268,10 +268,8 @@ Standard Vite React template readme (not project-specific):
 ## 12. Repo hygiene notes
 
 - Root has stray test/debug artifacts not part of the build: `TestFormat.java/.class`, `TestFormat2.*`, `TestPdf.java/.class`, `TestRichText.java/.class`, `test.pdf`, `check_str.js`, `test_strip.js`.
-- `scratch/` — ad hoc JS scripts (`find_navbar.js`, `find_pricing_card.js`, `find_rendering.js`, `find_specs.js`, `get_diff.js`, `save_step.js`, `search_pax_matrix.js`) plus a diff and the `step_168.md` prompt capture (§10) — exploratory, not shipped code.
-- `graphify-out/` — knowledge-graph output from a prior `/graphify` run, dated 2026-07-06 — predates the `backend/` monolith deletion and the addition of `trip-service`/`payment-service`; treat as historical only, not current architecture.
 - Root `package.json` is an empty `{}` — no root-level npm tooling actually configured.
-- `docs/superpowers/plans/2026-07-06-phase0-foundations.md` is a large (2500+ line) agentic implementation plan with full inline code scaffolding for every Phase 0 file — kept here as build-history record; §8 above is its summary.
+- `docs/design/plans/2026-07-06-phase0-foundations.md` is a large (2500+ line) implementation plan with full inline code scaffolding for every Phase 0 file — kept here as build-history record; §8 above is its summary.
 
 ---
 

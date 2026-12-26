@@ -1,7 +1,5 @@
 # P1.3: Postgres Money Ledger Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Move payment-service's `Payment` and `ProcessedWebhookEvent` off Firestore onto Cloud SQL Postgres, close the webhook-capture check-then-act race with a DB-enforced atomic transaction, and add `refunds`/`settlements` tables plus a `ROLE_ADMIN` reconciliation endpoint.
 
 **Architecture:** Flyway-managed Postgres schema (`payments`, `processed_webhook_events`, `refunds`, `settlements`) backing new JPA entities in payment-service's own `com.travel2go.backend.model`/`.webhook` packages (same package names as the Firestore versions they replace, so most call sites need no import changes). `PaymentService` becomes fully synchronous. Webhook capture becomes one `@Transactional` method: insert-into-dedupe-table-or-noop, then a conditional `UPDATE ... WHERE status='CREATED'`, with the `payment.captured` publish deferred to `afterCommit()` via `TransactionSynchronizationManager`.

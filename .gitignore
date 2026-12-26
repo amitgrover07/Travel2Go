@@ -2,3 +2,8 @@ scratch/
 *.env
 infra/gcp-deploy.env
 graphify-out/
+.claude/
+.superpowers/
+.impeccable/
+.github/modernize/
+.DS_Store

@@ -1,7 +1,5 @@
 # P1.1 Payment Provider Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Replace payment-service's synchronous always-succeeds `SandboxUpiProvider` with a real async Razorpay-backed order/webhook/refund flow, so a leg is confirmed only after a verified `CAPTURED` webhook — never on order creation or an unverified signal.
 
 **Architecture:** `PaymentProvider` interface grows from one method (`charge`) to three (`createOrder`, `verifyAndParse`, `refund`), swappable via `payment.provider=razorpay|sandbox`. `PaymentService` gains `createOrder`/`applyWebhook`/`getStatus`/`refund`, backed by two new Firestore-side pieces: a `providerPaymentId` field on the shared `Payment` model, and a new `processed_webhook_events` collection for idempotency dedup. On a verified capture, a new `PaymentEventPublisher` (payment-service's first RabbitMQ wiring) emits `payment.captured` onto the existing `trip.exchange`. The webhook path is reachable from Razorpay through a new, narrowly-scoped api-gateway route while the rest of payment-service stays `--no-allow-unauthenticated`.
@@ -709,7 +707,7 @@ import java.util.Map;
  * Real Razorpay integration - active by default (payment.provider unset or
  * =razorpay). Assumptions made against razorpay-java 1.4.x (verify against
  * current Razorpay docs before going live - see hand-back notes in
- * docs/superpowers/plans/2026-08-31-p1-1-payment-provider.md Task 6):
+ * docs/design/plans/2026-08-31-p1-1-payment-provider.md Task 6):
  *   - Orders API: client.orders.create(JSONObject) returns an Order whose
  *     "id" field is the provider order id.
  *   - Webhook signature: com.razorpay.Utils.verifyWebhookSignature(payload,

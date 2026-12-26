@@ -1,7 +1,5 @@
 # P1.4: Saga + Transactional Outbox Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Close the three remaining reliability gaps in the payment→confirmation flow: payment-service's capture/refund publish becomes durable (transactional outbox + relay, replacing the P1.3 `afterCommit()` direct-publish), booking-service and trip-service gain a DLQ + bounded retry on their `payment.captured` consumers, and confirmation ownership moves to single-owner choreography (trip confirms `Leg` and emits `leg.confirmed`; booking re-binds to consume that instead of `payment.captured` directly).
 
 **Architecture:** payment-service writes an `outbox` row in the same `@Transactional` block that updates payment/refund state, and a `@Scheduled` `OutboxRelay` (using `FOR UPDATE SKIP LOCKED`, safe across payment-service's multiple Cloud Run instances) becomes the sole publisher. trip-service's existing `payment.captured` consumer confirms `Leg` then best-effort-publishes a new `leg.confirmed` event. booking-service re-binds from `payment.captured` to `leg.confirmed`. Both consumers gain a dead-letter exchange + bounded retry (4 attempts, 1s→10s backoff) and lose their current top-level catch-and-swallow.

@@ -1,7 +1,7 @@
 # Frontend Redesign — Home & Global Identity
 
 **Date:** 2026-12-02
-**Goal:** Move the UI off the generic, "vibe-coded" SaaS look toward a
+**Goal:** Move the UI off the generic, templated SaaS look toward a
 distinctive visual identity for a premium **Indian holiday-package** brand.
 Verified live in the browser (dev server + screenshots).
 

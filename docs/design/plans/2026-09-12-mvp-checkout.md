@@ -1,7 +1,5 @@
 # MVP Checkout Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Make the existing money loop (P1.1–P1.4) reachable end-to-end from a real browser: sign quote tokens server-side, route the payment API through the gateway, send a real leg-booking confirmation, and add the frontend checkout flow that drives all of it.
 
 **Architecture:** Three small additive backend completions (trip-service signs the token; api-gateway gains a route; booking-service sends a real notification via a new notification-service endpoint) plus one new frontend page that calls the now-complete backend chain and never trusts the client-side Razorpay callback — it polls payment-service's own status until the webhook has actually captured the payment.
